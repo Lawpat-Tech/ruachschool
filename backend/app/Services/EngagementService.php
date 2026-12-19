@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\AttendanceMark;
-use App\Models\CampAttendance;
+use App\Models\CampMark;
 use App\Models\CovenantPoll;
 use App\Models\CovenantPollResponse;
 use App\Models\DailyInsight;
@@ -21,7 +21,7 @@ use Illuminate\Support\Collection;
  *   attendance  meetings attended (present or late) out of the days their group's register was taken
  *   covenant    days they observed their Covenant time, out of the daily polls
  *   insight     days they submitted a daily insight, out of the days so far
- *   camps       camps attended, out of the camps held (marked) for their intake
+ *   camps       camp sessions attended (morning and evening of each camp day), out of those held for their intake
  *   quizzes     average quiz score; a closed quiz they never took counts as 0
  * The score is the weighted average of the activities that have started (weights in Settings).
  */
@@ -76,10 +76,11 @@ class EngagementService
 
         // Camps: those marked for anyone in the same intake count as held.
         $cohortIds = $users->pluck('cohort_id')->filter()->unique()->all();
-        $campsHeld = CampAttendance::join('users', 'users.id', '=', 'camp_attendances.user_id')
-            ->whereIn('users.cohort_id', $cohortIds)->distinct()->get(['users.cohort_id', 'camp_attendances.camp_id'])
-            ->groupBy('cohort_id')->map(fn ($g) => $g->pluck('camp_id')->unique()->values());
-        $campsAttended = CampAttendance::whereIn('user_id', $ids)->where('attended', true)->get(['user_id', 'camp_id'])->groupBy('user_id');
+        // Each camp session (day + morning/evening) marked for anyone in the intake counts as held.
+        $campsHeld = CampMark::join('users', 'users.id', '=', 'camp_marks.user_id')
+            ->whereIn('users.cohort_id', $cohortIds)->distinct()->get(['users.cohort_id', 'camp_marks.camp_id', 'camp_marks.day', 'camp_marks.session'])
+            ->groupBy('cohort_id')->map(fn ($g) => $g->map(fn ($m) => "{$m->camp_id}-{$m->day}-{$m->session}")->unique()->values());
+        $campsAttended = CampMark::whereIn('user_id', $ids)->whereIn('status', ['present', 'late'])->get(['user_id', 'camp_id', 'day', 'session'])->groupBy('user_id');
 
         // Quizzes
         $quizzes = Quiz::where('is_published', true)->where(fn ($w) => $w->whereNull('opens_at')->orWhere('opens_at', '<=', now()))->get(['id', 'student_group_id', 'audience', 'closes_at']);
@@ -116,7 +117,7 @@ class EngagementService
 
             // camps
             $held = $u->cohort_id ? ($campsHeld[$u->cohort_id] ?? collect()) : collect();
-            $went = ($campsAttended[$u->id] ?? collect())->pluck('camp_id')->unique();
+            $went = ($campsAttended[$u->id] ?? collect())->map(fn ($m) => "{$m->camp_id}-{$m->day}-{$m->session}")->unique();
             $c['camps'] = ['done' => $went->intersect($held)->count(), 'of' => $held->count()];
 
             // quizzes: average %, closed-and-missed = 0, open-and-not-taken not counted yet

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { EngagementBreakdown, Qualifies, type Engagement } from "@/components/Engagement";
 import { PastorInsights } from "@/components/Insight";
+import { AskButton } from "@/components/Camp";
 import { CovenantDays, QuizScores } from "@/components/StudentAdmin";
 import { WhatsAppButton } from "@/components/WhatsApp";
 import { Alert, Modal, Spinner } from "@/components/ui";
@@ -11,7 +12,7 @@ import { api, fmtDate } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/hooks";
 
-type Mark = { date: string; status: "present" | "late" | "absent" | "excused"; arrived_at?: string | null };
+type Mark = { id: number; date: string; status: "present" | "late" | "absent" | "excused"; arrived_at?: string | null; reason?: string | null; reason_requested_at?: string | null };
 type S = {
   id: number; name: string; email?: string | null; phone?: string | null; country?: string; city?: string; matric_no?: string; level: number; camp_id?: number;
   attendance_mode: string; status: string; managed_by_pastor: boolean; withdrawn_at?: string | null; withdrawn_reason?: string | null;
@@ -105,6 +106,14 @@ function Student({ id }: { id: string }) {
                 </li>))}
             </ul>) : <p className="mt-3 text-sm text-muted">No register marks yet.</p>}
           <p className="mt-3 text-xs text-muted">✓ present · ◷ late · ✗ absent · – excused (oldest first)</p>
+          {data.marks.some((m) => m.status === "late") && (
+            <ul className="mt-4 space-y-2 border-t border-black/5 pt-3 text-sm">
+              {data.marks.filter((m) => m.status === "late").map((m) => (
+                <li key={m.id} className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium">Late {new Date(`${m.date}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}:</span>
+                  {m.reason ? <span className="text-ink/80">“{m.reason}”</span> : <><span className="text-muted">no reason yet</span><AskButton type="class" id={m.id} asked={m.reason_requested_at} /></>}
+                </li>))}
+            </ul>)}
         </div>
       </div>
 

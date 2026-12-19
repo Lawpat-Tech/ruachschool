@@ -70,7 +70,7 @@ export function EngagementCard({ path = "/me/engagement", title = "My engagement
     <div className="card">
       <p className="text-xs font-semibold uppercase tracking-widest text-flame">{title}</p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-        <p className="font-display text-5xl font-bold text-wine">{e.score ?? "—"}<span className="text-2xl">%</span></p>
+        <p className="font-display text-5xl font-bold text-wine">{e.score ?? "—"}{e.score !== null && <span className="text-2xl">%</span>}</p>
         <div className="text-right text-sm">
           {e.rank_in_group && <p><strong>#{e.rank_in_group}</strong> <span className="text-muted">of {e.group_size} in your group</span></p>}
           {e.rank_in_intake && <p><strong>#{e.rank_in_intake}</strong> <span className="text-muted">of {e.intake_size} in the intake</span></p>}

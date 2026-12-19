@@ -38,6 +38,7 @@ class WebTick
             };
             $once('rotate', $now->format('H:i') >= '05:00', 'ruach:rotate-accountability');
             $once('absence', $now->format('H:i') >= '15:00', 'ruach:absence-alerts');
+            $once('reasons', $now->format('H:i') >= '16:00', 'ruach:reason-reminders');
             $once('birthdays', $now->isSaturday() && $now->format('H:i') >= '06:00', 'ruach:birthdays');
             Artisan::call('ruach:send-scheduled');
             Artisan::call('ruach:covenant-poll');

@@ -199,6 +199,19 @@ office see who observed, who did not and who has not answered, with a WhatsApp l
   with a short introduction already typed (name, matric number, group).
 - The Super Admin can add Ruach pastors and ministers directly (*Students & ministers → Add pastor, minister or office account*).
 
+## Camps, lateness and reasons
+
+- **Camp attendance** is taken morning and evening on every camp day: Alpha Camp runs Thursday to Saturday (6 sessions),
+  Kratos Camp Friday and Saturday (4 sessions). Days and starting weekday are set per camp, and the first day of each camp
+  per intake, in *Cohorts & camps*. Engagement counts camp sessions attended out of those held.
+- **Are you coming?** Once a camp's date is set, students reply on their dashboard; anyone not coming must give a genuine
+  reason (at least 15 characters). Pastors see who is coming, who is not (with the reason) and who has not replied.
+- **Reasons:** every lateness (Saturday class or camp) and every camp session missed needs the student's reason, written in
+  the dashboard (*Reasons needed* card, and *My attendance*). A camp absence or lateness notifies the student at once and
+  reminds them every 2 days (3 reminders at most) until they answer; a student who said they were not coming has that
+  reason used. Pastors and the office see every reason under *Lateness & absence reasons*, on the register, camp sheet and
+  student profile, and can ask for any missing reason (one student or everyone) with a notification.
+
 ## Monthly seed and Prophet offering
 
 Students give at *Giving*: online with Paystack, or by bank transfer with a proof upload that the office confirms. The office can

@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import { Avatar } from "./Avatar";
 import { ST } from "./Analytics";
 import { Alert, Empty, Spinner } from "./ui";
+import { AskButton } from "./Camp";
 import { api, API_URL, getToken } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 
 type Row = { id: number; name: string; avatar_url?: string | null; matric_no?: string | null; attendance_mode: string; phone?: string | null;
-  status: Status | null; arrived_at?: string | null; note?: string | null; joined_online_at?: string | null };
+  status: Status | null; arrived_at?: string | null; note?: string | null; joined_online_at?: string | null;
+  mark_id?: number | null; reason?: string | null; reason_requested_at?: string | null };
 type Status = "present" | "late" | "absent" | "excused";
 type Reg = { group: { id: number; name: string }; date: string; starts_at: string; late_after: string; is_saturday: boolean; students: Row[]; recent_days: string[] };
 type Groups = { groups: { id: number; name: string; students_count: number }[] };
@@ -91,6 +93,8 @@ function RegisterDay({ group, date, setDate }: { group: number; date: string; se
             <div className="min-w-[10rem] flex-1">
               <p className="font-semibold">{s.name}</p>
               <p className="text-xs text-muted">{s.matric_no}{s.attendance_mode === "online" ? " · online" : ""}{s.joined_online_at ? ` · joined the live class at ${s.joined_online_at}` : ""}</p>
+              {s.status === "late" && (s.reason ? <p className="mt-1 text-xs text-ink/80">Reason: “{s.reason}”</p>
+                : <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">No reason yet{s.mark_id && <AskButton type="class" id={s.mark_id} asked={s.reason_requested_at} />}</p>)}
             </div>
             <div className="flex items-center gap-2">
               <input type="time" value={s.arrived_at ?? ""} aria-label={`${s.name} arrived at`} title="Arrival time (optional): sets on time or late"

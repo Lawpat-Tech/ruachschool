@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\Pastor;
 use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Controller;
 use App\Models\Camp;
-use App\Models\CampAttendance;
 use App\Models\CovenantPoll;
 use App\Models\CovenantPollResponse;
 use App\Models\DailyInsight;
@@ -29,13 +28,13 @@ class ManageController extends Controller
     public function __construct(private StudentService $students, private EngagementService $engagement) {}
 
     /** Group ids this person may manage (all groups for the office). */
-    private function groupIds(Request $r): ?array
+    protected function groupIds(Request $r): ?array
     {
         return $r->user()->can('students.view_all') ? null : $r->user()->overseenGroupIds();
     }
 
     /** A student of one of my groups (including one withdrawn from it). */
-    private function student(Request $r, int $id): User
+    protected function student(Request $r, int $id): User
     {
         $s = User::role('student')->findOrFail($id);
         $ids = $this->groupIds($r);
@@ -181,32 +180,5 @@ class ManageController extends Controller
         $names = StudentGroup::whereIn('id', $ids)->pluck('name', 'id');
         return ['weeks' => (int) \App\Models\Setting::get('absence_alert_weeks'),
             'students' => $this->students->absentees($ids)->map(fn ($a) => $a + ['group' => $names[$a['group_id']] ?? null])];
-    }
-
-    /** Camp attendance sheet for one camp and one group. */
-    public function camps(Request $r)
-    {
-        $camps = Camp::orderBy('position')->get(['id', 'name', 'position']);
-        $ids = $this->groupIds($r);
-        $groups = StudentGroup::when($ids !== null, fn ($q) => $q->whereIn('id', $ids))->orderBy('number')->get(['id', 'name']);
-        $campId = $r->integer('camp_id') ?: $camps->first()?->id;
-        $gid = $r->integer('group_id') ?: $groups->first()?->id;
-        abort_if($gid && $ids !== null && ! in_array($gid, $ids), 403);
-        $students = $gid ? User::role('student')->where('group_id', $gid)->whereNull('withdrawn_at')->orderBy('name')->get(['id', 'name', 'matric_no', 'managed_by_pastor']) : collect();
-        $marks = CampAttendance::where('camp_id', $campId)->whereIn('user_id', $students->pluck('id'))->pluck('attended', 'user_id');
-        return ['camps' => $camps, 'groups' => $groups, 'camp_id' => $campId, 'group_id' => $gid,
-            'students' => $students->map(fn ($s) => $s->only(['id', 'name', 'matric_no', 'managed_by_pastor']) + ['attended' => $marks[$s->id] ?? null])];
-    }
-
-    public function markCamp(Request $r, Camp $camp)
-    {
-        $data = $r->validate(['user_id' => 'required|integer', 'attended' => 'nullable|boolean']);
-        $s = $this->student($r, $data['user_id']);
-        if (! array_key_exists('attended', $data) || $data['attended'] === null) {
-            CampAttendance::where('camp_id', $camp->id)->where('user_id', $s->id)->delete();
-        } else {
-            CampAttendance::updateOrCreate(['camp_id' => $camp->id, 'user_id' => $s->id], ['attended' => $data['attended'], 'marked_by' => $r->user()->id]);
-        }
-        return ['ok' => true];
     }
 }

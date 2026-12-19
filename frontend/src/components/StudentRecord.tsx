@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ST } from "./Analytics";
+import { MyReasons } from "./Camp";
 import { Alert, Spinner } from "./ui";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
@@ -47,7 +48,7 @@ export function CovenantPollCard() {
 
 type Att = { enabled: { attendance: boolean; collectibles: boolean }; starts_at: string; late_after: string;
   stats: { days: number; present: number; late: number; absent: number; excused: number; attendance_rate: number | null; punctuality: number | null };
-  marks: { date: string; status: keyof typeof ST; arrived_at?: string | null; note?: string | null }[];
+  marks: { date: string; status: keyof typeof ST; arrived_at?: string | null; note?: string | null; reason?: string | null }[];
   collectibles: { item: string; label: string; collected_at: string | null }[] };
 
 export function AttendanceCard() {
@@ -87,8 +88,10 @@ export function AttendancePage() {
           <li key={m.date} className="flex items-center gap-3 px-5 py-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold" style={{ background: ST[m.status].color, color: m.status === "late" || m.status === "excused" ? "#0b0b0b" : "#fff" }}>{ST[m.status].icon}</span>
             <div className="flex-1"><p className="font-semibold">{new Date(m.date + "T00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
-              <p className="text-xs text-muted">{ST[m.status].label}{m.arrived_at ? ` · arrived ${m.arrived_at}` : ""}{m.note ? ` · ${m.note}` : ""}</p></div></li>))}</ul>
+              <p className="text-xs text-muted">{ST[m.status].label}{m.arrived_at ? ` · arrived ${m.arrived_at}` : ""}{m.note ? ` · ${m.note}` : ""}</p>
+              {m.status === "late" && <p className="text-xs">{m.reason ? <>Your reason: “{m.reason}”</> : <Link href="/dashboard#reasons" className="font-semibold text-wine underline">Give your reason for being late</Link>}</p>}</div></li>))}</ul>
       )}
+      <MyReasons />
       {data.enabled.collectibles && <div className="card"><h2 className="font-display text-xl font-bold uppercase text-wine">Collectibles</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-3">{data.collectibles.map((c) => (
           <li key={c.item} className={`rounded-xl p-3 ${c.collected_at ? "bg-green-50" : "bg-sand"}`}><p className="font-semibold">{c.label}</p>

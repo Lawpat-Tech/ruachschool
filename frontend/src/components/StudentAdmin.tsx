@@ -86,48 +86,6 @@ export function AbsenceAlerts({ link }: { link: (id: number) => string }) {
   );
 }
 
-/* ------------------------------------------------------------------ Camp attendance */
-
-type CampSheetData = { camps: { id: number; name: string }[]; groups: { id: number; name: string }[]; camp_id: number; group_id: number | null;
-  students: { id: number; name: string; matric_no?: string; managed_by_pastor: boolean; attended: boolean | null }[] };
-
-export function CampSheet() {
-  const [camp, setCamp] = useState(""); const [group, setGroup] = useState("");
-  const { data, loading, setData } = useApi<CampSheetData>(`/pastor/camps?camp_id=${camp}&group_id=${group}`);
-  const [err, setErr] = useState<string | null>(null);
-  async function mark(userId: number, attended: boolean | null) {
-    if (!data) return;
-    setErr(null);
-    setData({ ...data, students: data.students.map((s) => (s.id === userId ? { ...s, attended } : s)) });
-    try { await api(`/pastor/camps/${data.camp_id}/attendance`, { method: "POST", json: { user_id: userId, attended } }); } catch (x) { setErr((x as Error).message); }
-  }
-  if (loading || !data) return <Spinner />;
-  const went = data.students.filter((s) => s.attended === true).length;
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end gap-3">
-        <div><label className="label" htmlFor="cs-camp">Camp</label><select id="cs-camp" className="input" value={data.camp_id} onChange={(e) => setCamp(e.target.value)}>{data.camps.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-        <div><label className="label" htmlFor="cs-group">Group</label><select id="cs-group" className="input" value={data.group_id ?? ""} onChange={(e) => setGroup(e.target.value)}>{data.groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select></div>
-        <p className="pb-2 text-sm text-muted"><strong className="text-ink">{went}</strong> of {data.students.length} attended</p>
-      </div>
-      {err && <Alert>{err}</Alert>}
-      {!data.students.length ? <Empty>No students in this group.</Empty> : (
-        <div className="card divide-y divide-black/5 p-0">
-          {data.students.map((s) => (
-            <div key={s.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-              <div className="min-w-0 flex-1"><p className="font-semibold">{s.name}</p><p className="text-xs text-muted">{s.matric_no}</p></div>
-              <div role="radiogroup" aria-label={`${s.name} at the camp`} className="flex gap-2">
-                {([[true, "✓ Attended", "bg-[#0aac23] text-white"], [false, "✗ Did not", "bg-[#dc3c3d] text-white"]] as const).map(([v, label, on]) => (
-                  <button key={label} role="radio" aria-checked={s.attended === v} onClick={() => mark(s.id, s.attended === v ? null : v)}
-                    className={`rounded-full px-3 py-1 text-sm font-semibold ${s.attended === v ? on : "bg-sand text-ink hover:bg-purple-light"}`}>{label}</button>))}
-              </div>
-            </div>))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ Managed portal: Covenant time and quiz scores */
 
 export function CovenantDays({ studentId }: { studentId: string }) {

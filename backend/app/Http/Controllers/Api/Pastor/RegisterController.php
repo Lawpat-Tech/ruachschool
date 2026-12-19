@@ -29,7 +29,7 @@ class RegisterController extends Controller
         $rows = $students->map(fn (User $s) => [
             'id' => $s->id, 'name' => $s->name, 'avatar_url' => $s->avatarUrl(), 'matric_no' => $s->matric_no, 'attendance_mode' => $s->attendance_mode,
             'phone' => $s->phone, 'status' => $marks[$s->id]->status ?? null, 'arrived_at' => isset($marks[$s->id]) ? substr((string) $marks[$s->id]->arrived_at, 0, 5) ?: null : null,
-            'note' => $marks[$s->id]->note ?? null, 'joined_online_at' => $online[$s->id] ?? null,
+            'note' => $marks[$s->id]->note ?? null, 'mark_id' => $marks[$s->id]->id ?? null, 'reason' => $marks[$s->id]->reason ?? null, 'reason_requested_at' => $marks[$s->id]->reason_requested_at ?? null, 'joined_online_at' => $online[$s->id] ?? null,
         ])->values();
         return [
             'group' => $group->only(['id', 'name', 'number']), 'date' => $date, 'starts_at' => $this->att->startsAt(), 'late_after' => $this->att->cutoff(),

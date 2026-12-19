@@ -846,14 +846,24 @@ class RuachFlowsTest extends TestCase
         $a = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
         $b = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
         $camp = \App\Models\Camp::orderBy('position')->first();
-        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $a->id, 'attended' => true])->assertOk();
-        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $b->id, 'attended' => false])->assertOk();
-        $this->actingAs($pastor)->getJson("/api/pastor/camps?camp_id={$camp->id}&group_id={$group->id}")->assertOk()->assertJsonCount(2, 'students');
+        // Alpha: Thursday–Saturday, morning and evening = 6 sessions. A attends 5 (one late), B only the first morning.
+        foreach ([1, 2, 3] as $d) foreach (['morning', 'evening'] as $sess) {
+            $st = $d === 3 && $sess === 'evening' ? 'absent' : ($d === 2 && $sess === 'morning' ? 'late' : 'present');
+            $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $a->id, 'day' => $d, 'session' => $sess, 'status' => $st])->assertOk();
+        }
+        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $b->id, 'day' => 1, 'session' => 'morning', 'status' => 'present'])->assertOk();
+        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $a->id, 'day' => 4, 'session' => 'morning', 'status' => 'present'])->assertStatus(422);
+        foreach ([1, 2, 3] as $d) foreach (['morning', 'evening'] as $sess) {
+            $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance/rest", ['group_id' => $group->id, 'day' => $d, 'session' => $sess])->assertOk();
+        }
+        $sheet = $this->actingAs($pastor)->getJson("/api/pastor/camps?camp_id={$camp->id}&group_id={$group->id}&day=2&session=morning")->assertOk()->assertJsonCount(2, 'students')->json();
+        $this->assertSame(['Thursday', 'Friday', 'Saturday'], array_column(collect($sheet['camps'])->firstWhere('id', $camp->id)['schedule'], 'name'));
+        $this->assertSame('late', collect($sheet['students'])->firstWhere('id', $a->id)['status']);
 
         $list = $this->actingAs($this->superAdmin())->getJson("/api/admin/engagement?cohort_id={$group->cohort_id}")->assertOk()->json();
         $rows = collect($list['students'])->keyBy('user_id');
-        $this->assertSame(100, $rows[$a->id]['components']['camps']['rate']);
-        $this->assertSame(0, $rows[$b->id]['components']['camps']['rate']);
+        $this->assertSame(83, $rows[$a->id]['components']['camps']['rate']); // 5 of 6
+        $this->assertSame(17, $rows[$b->id]['components']['camps']['rate']); // 1 of 6
         $this->assertSame(1, $rows[$a->id]['rank']);
         $this->actingAs($this->superAdmin())->get("/api/admin/engagement?cohort_id={$group->cohort_id}&format=csv")->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8');
     }
@@ -863,5 +873,66 @@ class RuachFlowsTest extends TestCase
         $this->actingAs($this->superAdmin())->postJson('/api/admin/users', ['name' => 'Pst. Udo', 'email' => 'udo@example.org', 'password' => 'Secret-123', 'roles' => ['pastor']])->assertCreated();
         $this->actingAs($this->superAdmin())->postJson('/api/admin/students', ['name' => 'Bassey Etim', 'phone' => '08012345678', 'email' => 'bassey@example.org'])
             ->assertCreated()->assertJsonPath('roles.0.name', 'student');
+    }
+
+    public function test_camp_reply_needs_a_reason_and_absence_reasons_are_chased(): void
+    {
+        [$pastor, $group] = $this->pastorWithGroup();
+        $s = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
+        $t = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
+        $kratos = \App\Models\Camp::where('slug', 'kratos')->first();
+        $this->actingAs($this->superAdmin())->postJson("/api/admin/camps/{$kratos->id}/date", ['cohort_id' => $group->cohort_id, 'starts_on' => today()->next(\Carbon\Carbon::FRIDAY)->addWeek()->toDateString()])
+            ->assertOk()->assertJsonCount(2, 'schedule');
+
+        $mine = $this->actingAs($s)->getJson('/api/me/camps')->assertOk()->json();
+        $this->assertSame($kratos->id, $mine['next_id']);
+        $this->actingAs($s)->postJson("/api/me/camps/{$kratos->id}/response", ['coming' => false])->assertStatus(422);
+        $this->actingAs($s)->postJson("/api/me/camps/{$kratos->id}/response", ['coming' => false, 'reason' => 'My mother is having surgery that weekend in Lagos.'])->assertOk();
+        $this->actingAs($t)->postJson("/api/me/camps/{$kratos->id}/response", ['coming' => true])->assertOk();
+        $this->actingAs($pastor)->getJson("/api/pastor/camps?camp_id={$kratos->id}&group_id={$group->id}")->assertOk()
+            ->assertJsonPath('replies.coming', 1)->assertJsonPath('replies.not_coming', 1);
+
+        // S said why they are not coming: the absence takes that reason, no notification.
+        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$kratos->id}/attendance", ['user_id' => $s->id, 'day' => 1, 'session' => 'morning', 'status' => 'absent'])
+            ->assertOk()->assertJsonPath('reason', 'My mother is having surgery that weekend in Lagos.');
+        $this->assertSame(0, $s->notifications()->count());
+        // T was absent with no reason: notified at once, reminded after 2 days, at most 3 times.
+        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$kratos->id}/attendance", ['user_id' => $t->id, 'day' => 1, 'session' => 'evening', 'status' => 'absent'])->assertOk();
+        $this->assertSame(1, $t->notifications()->count());
+        $this->assertSame('reason_request', $t->notifications()->first()->data['kind']);
+        $reasons = app(\App\Services\ReasonService::class);
+        $this->assertSame(0, $reasons->sendCampReminders());
+        $this->travel(3)->days();
+        $this->assertSame(1, $reasons->sendCampReminders());
+        $this->assertSame(2, $t->notifications()->count());
+
+        $missing = $this->actingAs($t)->getJson('/api/me/reasons')->assertOk()->json('missing');
+        $this->assertCount(1, $missing);
+        $this->assertStringContainsString('Friday', $missing[0]['label']);
+        $this->actingAs($t)->postJson('/api/me/reasons', ['type' => 'camp', 'id' => $missing[0]['id'], 'reason' => 'ok'])->assertStatus(422);
+        $this->actingAs($t)->postJson('/api/me/reasons', ['type' => 'camp', 'id' => $missing[0]['id'], 'reason' => 'I had a fever and stayed in my room.'])->assertOk();
+        $this->assertCount(0, $this->actingAs($t)->getJson('/api/me/reasons')->json('missing'));
+        $this->travel(3)->days();
+        $this->assertSame(0, $reasons->sendCampReminders());
+        // Another student cannot answer for T.
+        $this->actingAs($s)->postJson('/api/me/reasons', ['type' => 'camp', 'id' => $missing[0]['id'], 'reason' => 'Trying to answer for someone.'])->assertNotFound();
+    }
+
+    public function test_lateness_reason_can_be_requested_by_pastor(): void
+    {
+        [$pastor, $group] = $this->pastorWithGroup();
+        $s = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
+        $mark = \App\Models\AttendanceMark::create(['user_id' => $s->id, 'student_group_id' => $group->id, 'date' => today()->subDays(2)->toDateString(), 'status' => 'late', 'arrived_at' => '07:40']);
+        $this->assertSame(1, $this->actingAs($pastor)->getJson("/api/pastor/reasons?missing=1")->assertOk()->json('missing'));
+        $this->actingAs($pastor)->postJson('/api/pastor/reasons/request', ['type' => 'class', 'id' => $mark->id])->assertOk()->assertJsonPath('sent', 1);
+        $this->actingAs($pastor)->postJson('/api/pastor/reasons/request', ['all' => true])->assertOk()->assertJsonPath('sent', 0); // asked already today
+        $this->assertSame(1, $s->notifications()->count());
+        $other = User::factory()->create(); $other->assignRole('pastor');
+        $this->actingAs($other)->postJson('/api/pastor/reasons/request', ['type' => 'class', 'id' => $mark->id])->assertForbidden();
+
+        $this->actingAs($s)->postJson('/api/me/reasons', ['type' => 'class', 'id' => $mark->id, 'reason' => 'The bus broke down at Itam junction.'])->assertOk();
+        $this->assertSame('The bus broke down at Itam junction.', $mark->fresh()->reason);
+        $this->assertSame(0, $this->actingAs($pastor)->getJson("/api/pastor/reasons?missing=1")->json('missing'));
+        $this->actingAs($pastor)->getJson("/api/pastor/students/{$s->id}")->assertOk()->assertJsonPath('marks.0.reason', 'The bus broke down at Itam junction.');
     }
 }
