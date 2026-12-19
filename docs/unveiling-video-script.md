@@ -2,7 +2,7 @@
 
 **Voice:** Mgbeke, a warm Nigerian female voice in advert style (ai33pro)
 **Picture:** recordings of the real platform, signed in as each role, with large captions and a highlight circle on each button pressed
-**Length:** about 14 minutes in full (about 2,000 spoken words). A 3-minute highlight version is at the end, for the ceremony screen.
+**Length:** about 11–12 minutes in full: about 1,300 spoken words (about 9 minutes of voice), plus pauses while the screen shows each feature at work. Scene times below are approximate. A 3-minute highlight version is at the end, for the ceremony screen.
 
 Each scene lists what is **on screen** and what **Mgbeke says**. Lines in *[brackets]* are directions, not spoken.
 
