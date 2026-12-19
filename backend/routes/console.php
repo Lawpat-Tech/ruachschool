@@ -37,3 +37,6 @@ Artisan::command('ruach:covenant-poll', function () {
 Schedule::command('ruach:covenant-poll')->everyMinute()
     ->when(fn () => now()->format('H:i') >= (string) (\App\Models\Setting::get('covenant_poll_time') ?: '06:00')
         && ! \App\Models\CovenantPoll::where('date', today()->toDateString())->exists());
+
+// Tells the web fallback (App\Http\Middleware\WebTick) that a real cron job is running the scheduler.
+Schedule::call(fn () => \Illuminate\Support\Facades\Cache::put('ruach:cron-seen', true, 300))->everyMinute()->name('ruach:cron-heartbeat');

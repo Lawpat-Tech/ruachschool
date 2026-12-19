@@ -1,4 +1,10 @@
-"use client";
-import { use } from "react";
-import { TakeQuiz } from "@/components/Quizzes";
-export default function Page({ params }: { params: Promise<{ id: string }> }) { const { id } = use(params); return <TakeQuiz id={id} />; }
+import View from "./View";
+
+// Built once as "_"; the real id is read from the address in the browser (see lib/route.ts).
+export function generateStaticParams() {
+  return [{ id: "_" }];
+}
+
+export default function Page() {
+  return <View />;
+}

@@ -2,6 +2,8 @@
 
 return [
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
+    // Run timed jobs during normal visits when the host has no cron job (set by the setup page).
+    'web_tick' => (bool) env('WEB_TICK', false),
 
     'updates' => [
         // Folder that uploaded update zips are extracted into (e.g. the deployed frontend).
