@@ -16,6 +16,7 @@ class User extends Authenticatable
         'name', 'email', 'password', 'phone', 'country', 'city', 'gender', 'date_of_birth', 'attendance_mode',
         'status', 'matric_no', 'level', 'pastor_id', 'cohort_id', 'camp_id', 'avatar_path', 'last_login_at',
         'group_id', 'is_returning', 'first_attended_year', 'graduated_year', 'bio', 'accountability_group_id', 'occupation', 'church', 'whatsapp',
+        'managed_by_pastor', 'withdrawn_at', 'withdrawn_reason', 'withdrawn_from_group_id', 'absence_alerted_at',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -29,6 +30,9 @@ class User extends Authenticatable
             'password' => 'hashed',
             'level' => 'integer',
             'is_returning' => 'boolean',
+            'managed_by_pastor' => 'boolean',
+            'withdrawn_at' => 'datetime',
+            'absence_alerted_at' => 'datetime',
         ];
     }
 
@@ -65,6 +69,8 @@ class User extends Authenticatable
     public function camp() { return $this->belongsTo(Camp::class); }
     public function attendances() { return $this->hasMany(Attendance::class); }
     public function devotionalEntries() { return $this->hasMany(DevotionalEntry::class); }
+    public function insights() { return $this->hasMany(DailyInsight::class); }
+    public function attendanceMarks() { return $this->hasMany(AttendanceMark::class); }
     public function testimonies() { return $this->hasMany(Testimony::class); }
     public function communities() { return $this->belongsToMany(Community::class, 'community_members')->withTimestamps(); }
 }

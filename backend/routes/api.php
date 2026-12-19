@@ -70,6 +70,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/messages/{message}', [MessageController::class, 'show']);
     Route::get('me/birthdays', [GroupContentController::class, 'myBirthdays']);
     Route::get('me/attendance', [RecordController::class, 'attendance']);
+    Route::get('me/insights', [\App\Http\Controllers\Api\InsightController::class, 'mine']);
+    Route::post('me/insights', [\App\Http\Controllers\Api\InsightController::class, 'store'])->middleware('throttle:30,1');
+    Route::get('insights/{insight}/photo', [\App\Http\Controllers\Api\InsightController::class, 'photo']);
+    Route::get('me/engagement', fn (\Illuminate\Http\Request $r) => app(\App\Services\EngagementService::class)->forStudent($r->user()));
     Route::get('me/covenant-poll', [RecordController::class, 'covenant']);
     Route::post('me/covenant-poll/{poll}', [RecordController::class, 'answerCovenant'])->middleware('throttle:30,1');
     Route::get('me/giving', [GivingController::class, 'mine']);
@@ -170,6 +174,22 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('covenant-poll', [RecordController::class, 'covenantResponses']);
         Route::get('students/{id}', [PastorStudents::class, 'show']);
         Route::patch('students/{id}/level', [PastorStudents::class, 'promote']);
+        Route::post('students', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'store']);
+        Route::patch('students/{id}/managed', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'setManaged']);
+        Route::post('students/{id}/withdraw', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'withdraw']);
+        Route::post('students/{id}/restore', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'restore']);
+        Route::get('students/{id}/insights', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'insights']);
+        Route::post('students/{id}/insights', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'storeInsight']);
+        Route::delete('students/{id}/insights/{insight}', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'destroyInsight']);
+        Route::get('students/{id}/covenant', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'covenantDays']);
+        Route::post('students/{id}/covenant', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'covenant']);
+        Route::get('students/{id}/quizzes', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'quizzes']);
+        Route::post('students/{id}/quiz-score', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'quizScore']);
+        Route::get('students/{id}/engagement', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'engagement']);
+        Route::get('engagement', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'ranking']);
+        Route::get('alerts', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'alerts']);
+        Route::get('camps', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'camps']);
+        Route::post('camps/{camp}/attendance', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'markCamp']);
     });
 
     // Admin back office
@@ -191,6 +211,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('groups', [Admin\GroupController::class, 'index']);
         });
         Route::get('analytics', [RecordController::class, 'officeAnalytics'])->middleware('permission:students.view_all');
+        Route::get('engagement', [\App\Http\Controllers\Api\Admin\EngagementController::class, 'index'])->middleware('permission:students.view_all');
+        Route::post('students', [\App\Http\Controllers\Api\Admin\EngagementController::class, 'storeStudent'])->middleware('permission:users.manage');
         Route::middleware('permission:giving.manage')->group(function () {
             Route::get('giving', [GivingController::class, 'index']);
             Route::post('giving', [GivingController::class, 'record']);

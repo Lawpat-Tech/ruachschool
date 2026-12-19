@@ -27,6 +27,11 @@ class Setting extends Model
         'late_after' => '07:10',
         'covenant_poll_time' => '06:00',
         'collectible_items' => ['id_card' => 'ID card', 'file' => 'File', 'jotter' => 'Jotter'],
+        // Engagement score for certification: how much each activity counts (any numbers; they are scaled to 100%)
+        'engagement_weights' => ['attendance' => 30, 'covenant' => 20, 'insight' => 25, 'camps' => 10, 'quizzes' => 15],
+        'certificate_threshold' => 70,   // % engagement needed to qualify for the certificate
+        'insight_min_words' => 30,       // shortest daily insight accepted
+        'absence_alert_weeks' => 4,      // alert the group pastor after this many meetings missed in a row
         // Giving (kobo)
         'seed_suggested_amount' => 500000,
         'prophet_offering_note' => 'Honour the man of God, Fr. Patrick-Grace Henry, with your offering.',
