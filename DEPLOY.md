@@ -7,6 +7,58 @@ The site has two parts that run side by side:
 | **API** | `backend/` | Laravel (PHP) — accounts, payments, messages, data | `https://api.ruachschool.org` |
 | **Website** | `frontend/` | Next.js (Node) — every page people see | `https://ruachschool.org` |
 
+## Hostinger Business or Cloud hosting (from GitHub)
+
+Two sites in hPanel, both fed from the same GitHub repository:
+
+| Site | hPanel type | Address |
+|---|---|---|
+| Website | **Node.js web app** | `yourdomain.com` |
+| API | ordinary website + **GIT** deploy | `api.yourdomain.com` |
+
+### A. The API (`api.yourdomain.com`)
+
+1. hPanel → create the subdomain **api** (or add `api.yourdomain.com` as a website). Set **PHP 8.3** or newer
+   (Advanced → PHP Configuration) and raise `upload_max_filesize` / `post_max_size` there.
+2. Its **Advanced → GIT**: repository `https://github.com/Lawpat-Tech/ruachschool.git`, branch `main`,
+   install into the subdomain's folder (it must be empty). Deploy. The `.htaccess` at the top of the repository
+   sends every request to `backend/public`, so nothing else is reachable from the web.
+3. **Databases → MySQL**: create a database and user (Hostinger adds a `u123456789_` prefix: copy the full names).
+4. **Advanced → SSH Access**: enable it, connect, and run (use your real folder path):
+
+   ```bash
+   cd ~/domains/yourdomain.com/public_html/api/backend    # the folder GIT deployed into, then /backend
+   cp .env.production.example .env && nano .env            # APP_URL, FRONTEND_URL, CORS, DB_*, MAIL_*, SUPER_ADMIN_*
+   composer install --no-dev --optimize-autoloader
+   php artisan key:generate --force
+   php artisan migrate --force && php artisan db:seed --force
+   php artisan storage:link
+   php artisan config:cache && php artisan route:cache
+   ```
+
+   Check: `https://api.yourdomain.com/up` should show a green "Application up" page.
+5. **Advanced → Cron Jobs**: add a custom job that runs **every minute**:
+
+   ```
+   cd ~/domains/yourdomain.com/public_html/api/backend && php artisan schedule:run >> /dev/null 2>&1
+   ```
+
+### B. The website (`yourdomain.com`)
+
+1. If `yourdomain.com` already exists as an ordinary website in hPanel (e.g. from an earlier GIT deploy that
+   shows 403), delete that website first: the Node.js app needs the domain free.
+2. **Websites → Add website → Node.js web app → Import Git repository**, connect GitHub, choose
+   `Lawpat-Tech/ruachschool`, branch `main`.
+3. Build settings: **Root directory `frontend`**, Node **22.x**, build command `npm run build`, start command
+   `npm start` (Next.js is usually detected automatically).
+4. **Environment variables**: `NEXT_PUBLIC_API_URL` = `https://api.yourdomain.com/api`. It is baked in when the
+   site builds, so if you change it, redeploy.
+5. Deploy. Every push to `main` redeploys the website automatically. The API does not: after a push, click
+   **Deploy** in the API's GIT page, then over SSH run `composer install --no-dev -o && php artisan migrate --force
+   && php artisan config:cache && php artisan route:cache` in `backend`.
+
+Then follow step 7 below (first sign-in and settings).
+
 ## What the server needs
 
 A **VPS** (Ubuntu 22.04/24.04 on DigitalOcean, Hetzner, Contabo, AWS Lightsail…, 2 GB RAM or more). Shared cPanel
