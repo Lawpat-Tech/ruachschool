@@ -220,7 +220,11 @@ $cron = 'cd '.$base.' && php artisan schedule:run >> /dev/null 2>&1';
         <li><span class="<?= $ok ? 'y' : 'n' ?>"><?= $ok ? '✓' : '✗' ?></span> <?= e($label) ?></li>
       <?php endforeach; ?>
     </ul>
-    <?php if (! $serverOk): ?><p class="err">Something above needs fixing first. On Hostinger: hPanel → Advanced → PHP Configuration → choose PHP 8.3 or newer and turn on the missing extensions, then reload this page.</p><?php endif; ?>
+    <?php if (! is_file($base.'/vendor/autoload.php')): ?><p class="err"><strong>The libraries are missing.</strong>
+      <?php if (! is_file($base.'/RELEASE')): ?>This copy came from the <code>main</code> branch, which holds only the source code.
+        In hPanel → Advanced → GIT, delete this repository, empty <code>public_html</code> in File Manager, then add it again with the branch <strong>release</strong> and click Deploy.
+      <?php else: ?>The deploy did not finish copying every file. In hPanel → Advanced → GIT, click Deploy again (or delete and re-add the repository with branch <strong>release</strong>), then reload this page.<?php endif; ?></p>
+    <?php elseif (! $serverOk): ?><p class="err">Something above needs fixing first. On Hostinger: hPanel → Advanced → PHP Configuration → choose PHP 8.3 or newer and turn on the missing extensions, then reload this page.</p><?php endif; ?>
   </section>
 
   <form id="setup" method="post" action="/install" autocomplete="off" novalidate>
