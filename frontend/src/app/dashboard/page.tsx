@@ -7,6 +7,9 @@ import { GroupBirthdays } from "@/components/Birthdays";
 import { AttendanceCard, CovenantPollCard } from "@/components/StudentRecord";
 import { LatestMessages } from "@/components/Messages";
 import { Avatar } from "@/components/Avatar";
+import { EngagementCard } from "@/components/Engagement";
+import { InsightCard } from "@/components/Insight";
+import { WhatsAppButton } from "@/components/WhatsApp";
 import { Alert, Modal, Spinner } from "@/components/ui";
 import { api, fmtDate, upload } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -59,10 +62,12 @@ export default function Overview() {
               </> : <p className="mt-2 text-muted">Today&apos;s devotional hasn&apos;t been posted yet.</p>}
             </div>
           </div>
+          <InsightCard />
           {on("profile_photos") && <Photos onChange={refresh} />}
           <GetInvolved data={involvement.data ?? {}} reload={() => { involvement.reload(); refresh(); }} />
         </div>
         <div className="space-y-6">
+          <EngagementCard />
           {on("covenant_poll") && <CovenantPollCard />}
           <AttendanceCard />
           <LatestMessages />
@@ -221,10 +226,12 @@ function GroupCard() {
           <li key={`${p.role}-${p.id}`} className="flex items-center gap-3">
             <Avatar name={p.name} size={40} />
             <div className="min-w-0 flex-1"><p className="font-semibold">{p.name}</p><p className="text-xs text-muted">{p.role}</p></div>
-            {p.phone && <a href={`tel:${p.phone}`} className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-wine hover:bg-purple-light">Call</a>}
+            {p.phone && <a href={`tel:${p.phone}`} className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-wine hover:bg-purple-light" aria-label={`Call ${p.name}`}>Call</a>}
+            <WhatsAppButton phone={p.phone} text={`Hello ${p.role === "Group pastor" && !/^(pastor|pst|rev|fr|father|bishop|apostle|evang|dr|minister|prophet)\b/i.test(p.name) ? "Pastor " : ""}${p.name}, I am ${user.name}${user.matric_no ? ` (${user.matric_no})` : ""}, a student in ${user.group!.name} of Ruach School of Supernatural Encounters. `} />
           </li>
         )) : <li className="text-sm text-muted">Your group pastor will be announced soon.</li>}
       </ul>
+      {people.some((p) => p.phone) && <p className="mt-3 text-xs text-muted">WhatsApp opens with a short introduction already typed. Add your message after it.</p>}
     </div>
   );
 }

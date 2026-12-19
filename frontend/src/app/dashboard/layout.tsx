@@ -8,6 +8,7 @@ const nav = [
   { href: "/dashboard/giving", label: "Giving" },
   { href: "/dashboard/classes", label: "Classes & recordings" },
   { href: "/dashboard/devotional", label: "Daily devotional" },
+  { href: "/dashboard/insights", label: "Daily insight" },
   { href: "/dashboard/audio", label: "Audio messages" },
   { href: "/dashboard/quizzes", label: "Quizzes", feature: "quizzes" },
   { href: "/dashboard/testimonies", label: "My testimonies", feature: "testimonies" },

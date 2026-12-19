@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Avatar } from "./Avatar";
 import { Modal } from "./ui";
+import { WhatsAppButton, waLink } from "./WhatsApp";
+import { useAuth } from "@/lib/auth";
 
 export type Member = {
   id: number; name: string; avatar_url?: string | null; occupation?: string | null; church?: string | null; city?: string | null; country?: string | null;
@@ -16,9 +18,8 @@ export type AG = {
 };
 
 export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "—");
-const wa = (p: string) => `https://wa.me/${p.replace(/[^\d]/g, "")}`;
 
-export function MemberProfile({ m, onClose }: { m: Member; onClose: () => void }) {
+export function MemberProfile({ m, onClose, intro = "" }: { m: Member; onClose: () => void; intro?: string }) {
   const [view, setView] = useState<string | null>(null);
   return (
     <Modal title="Profile" onClose={onClose}>
@@ -41,7 +42,7 @@ export function MemberProfile({ m, onClose }: { m: Member; onClose: () => void }
       {(m.phone || m.email) && (
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {m.phone && <a href={`tel:${m.phone}`} className="btn-primary">📞 Call</a>}
-          {m.phone && <a href={wa(m.phone)} target="_blank" rel="noreferrer" className="btn-ghost">💬 WhatsApp</a>}
+          {m.phone && <a href={waLink(m.phone, intro)} target="_blank" rel="noreferrer" className="btn-ghost">💬 WhatsApp</a>}
           {m.email && <a href={`mailto:${m.email}`} className="btn-ghost">✉️ Email</a>}
         </div>
       )}
@@ -53,11 +54,15 @@ export function MemberProfile({ m, onClose }: { m: Member; onClose: () => void }
 /** Student dashboard card: my accountability group, leader first. */
 export function MyAccountability({ ag }: { ag: AG | null }) {
   const [open, setOpen] = useState<Member | null>(null);
+  const { user } = useAuth();
   if (!ag) return (
     <div className="card"><p className="text-xs font-semibold uppercase tracking-widest text-flame">Accountability group</p>
       <p className="mt-2 text-sm text-muted">Once you are in a group, you&apos;ll be placed in an accountability group of about 5 people.</p></div>
   );
   const leader = ag.members.find((m) => m.is_leader);
+  // Prefilled WhatsApp introduction; the student carries on typing after it.
+  const intro = (m: Member) => `Hello ${m.name.split(" ")[0]}, I am ${user?.name ?? ""}, your accountability partner in ${ag.name}${ag.group?.name ? ` (${ag.group.name})` : ""} at Ruach School. `;
+  const others = ag.members.filter((m) => m.id !== user?.id);
   return (
     <div className="card">
       <p className="text-xs font-semibold uppercase tracking-widest text-flame">{ag.group?.name} · accountability</p>
@@ -83,8 +88,21 @@ export function MyAccountability({ ag }: { ag: AG | null }) {
           </button></li>
         ))}
       </ul>
+      {others.some((m) => m.phone) && (
+        <div className="mt-4 border-t border-black/5 pt-3">
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted">Message your partners</p>
+          <ul className="mt-2 space-y-2">
+            {others.filter((m) => m.phone).map((m) => (
+              <li key={m.id} className="flex items-center gap-2 text-sm">
+                <span className="min-w-0 flex-1 truncate">{m.name}{m.is_leader ? " ★" : ""}<span className="block text-xs text-muted">{m.phone}</span></span>
+                <a href={`tel:${m.phone}`} className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-wine" aria-label={`Call ${m.name}`}>Call</a>
+                <WhatsAppButton phone={m.phone} text={intro(m)} />
+              </li>))}
+          </ul>
+        </div>
+      )}
       <p className="mt-3 rounded-xl bg-purple-light/60 p-3 text-xs">Reach out to one another, connect and pray together this week.</p>
-      {open && <MemberProfile m={open} onClose={() => setOpen(null)} />}
+      {open && <MemberProfile m={open} intro={open.id === user?.id ? "" : intro(open)} onClose={() => setOpen(null)} />}
     </div>
   );
 }

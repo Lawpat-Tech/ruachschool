@@ -39,8 +39,8 @@ class UserController extends Controller
             'roles.*' => ['string', Rule::exists('roles', 'name')],
         ]);
         $this->guardSuperAdmin($r, $data['roles']);
-        abort_if(\App\Support\Feature::on('minister_must_be_student') && array_intersect($data['roles'], ['pastor', 'junior_minister']), 422,
-            'Ruach ministers must have been students. Find the person under Students and use “Make Ruach minister”.');
+        abort_if(! $r->user()->hasRole('super_admin') && \App\Support\Feature::on('minister_must_be_student') && array_intersect($data['roles'], ['pastor', 'junior_minister']), 422,
+            'Ruach ministers must have been students. Find the person under Students and use “Make Ruach minister” (the Super Admin can add them directly).');
         $user = User::create([
             'name' => $data['name'], 'email' => strtolower($data['email']), 'phone' => $data['phone'] ?? null,
             'password' => Hash::make($data['password']), 'status' => 'active',

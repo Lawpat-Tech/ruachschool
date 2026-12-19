@@ -37,6 +37,7 @@ class WebTick
                 if ($due && Cache::add("ruach:ran:$key:".$now->toDateString(), 1, 86400 * 2)) Artisan::call($command);
             };
             $once('rotate', $now->format('H:i') >= '05:00', 'ruach:rotate-accountability');
+            $once('absence', $now->format('H:i') >= '15:00', 'ruach:absence-alerts');
             $once('birthdays', $now->isSaturday() && $now->format('H:i') >= '06:00', 'ruach:birthdays');
             Artisan::call('ruach:send-scheduled');
             Artisan::call('ruach:covenant-poll');

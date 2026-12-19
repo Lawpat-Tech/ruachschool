@@ -7,6 +7,8 @@ const nav = [
   { href: "/pastor/collectibles", label: "Collectibles", feature: "collectibles" },
   { href: "/pastor/covenant", label: "Covenant time poll", feature: "covenant_poll" },
   { href: "/pastor", label: "My students" },
+  { href: "/pastor/engagement", label: "Engagement & ranking" },
+  { href: "/pastor/camps", label: "Camp attendance" },
   { href: "/pastor/accountability", label: "Accountability groups", feature: "accountability" },
   { href: "/pastor/messages", label: "Send a message" },
   { href: "/pastor/audio", label: "Group audio", feature: "pastor_audio" },

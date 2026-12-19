@@ -527,7 +527,7 @@ class RuachFlowsTest extends TestCase
 
     public function test_only_super_admin_switches_features_and_switches_take_effect(): void
     {
-        $admin = User::factory()->create(); $admin->assignRole('admin');
+        $admin = User::factory()->create(); $admin->assignRole('admin'); $admin->givePermissionTo('users.manage', 'dashboard.admin');
         $this->actingAs($admin)->putJson('/api/admin/settings/features', ['features' => ['quizzes' => false]])->assertForbidden();
         $this->actingAs($this->superAdmin())->getJson('/api/admin/settings')->assertOk()->assertJsonFragment(['key' => 'quizzes', 'enabled' => true]);
         $this->actingAs($this->superAdmin())->putJson('/api/admin/settings/features', ['features' => ['quizzes' => false, 'nonsense' => true]])->assertOk();
@@ -618,9 +618,10 @@ class RuachFlowsTest extends TestCase
         $this->actingAs($s)->putJson('/api/me/involvement/minister', ['role' => 'assistant', 'calling' => 'I have served in prayer ministry for six years.',
             'availability' => 'Saturdays', 'agree' => true])->assertCreated();
 
-        // A brand-new pastor account (never a student) is refused.
-        $this->actingAs($this->superAdmin())->postJson('/api/admin/users', ['name' => 'New Pastor', 'email' => 'np@example.com', 'password' => 'Password!1', 'roles' => ['pastor']])
-            ->assertUnprocessable();
+        // A brand-new pastor account (never a student) is refused, except when the Super Admin adds one.
+        $admin = User::factory()->create(); $admin->assignRole('admin'); $admin->givePermissionTo('users.manage', 'dashboard.admin');
+        $this->actingAs($admin)->postJson('/api/admin/users', ['name' => 'New Pastor', 'email' => 'np@example.com', 'password' => 'Password!1', 'roles' => ['pastor']])
+            ->assertStatus(422);
         [, $group] = $this->groupWithPastor(1);
         $this->actingAs($this->superAdmin())->postJson("/api/admin/users/{$s->id}/make-minister", ['role' => 'pastor', 'group_id' => $group->id, 'as' => 'assistant'])->assertOk();
         $s->refresh();
@@ -685,7 +686,7 @@ class RuachFlowsTest extends TestCase
         $this->actingAs($s)->post("/api/me/giving/$ref/proof", ['proof' => UploadedFile::fake()->image('receipt.jpg')], ['Accept' => 'application/json'])
             ->assertOk()->assertJsonPath('status', 'awaiting_confirmation');
         $gift = \App\Models\Gift::where('reference', $ref)->first();
-        $admin = User::factory()->create(); $admin->assignRole('admin');
+        $admin = User::factory()->create(); $admin->assignRole('admin'); $admin->givePermissionTo('users.manage', 'dashboard.admin');
         $this->actingAs($admin)->getJson('/api/admin/giving?status=awaiting_confirmation')->assertOk()->assertJsonPath('totals.awaiting', 1);
         $this->actingAs($admin)->postJson("/api/admin/giving/{$gift->id}/confirm")->assertOk()->assertJsonPath('status', 'paid');
         $this->actingAs($s)->getJson('/api/me/giving')->assertJsonPath('total_given', 500000)->assertJsonPath('months_given.0', now()->format('Y-m'));
@@ -753,5 +754,114 @@ class RuachFlowsTest extends TestCase
         $s = $this->student(['group_id' => null]);
         $res = $this->actingAs($s)->getJson('/api/me/accountability')->assertOk();
         $this->assertSame('null', $res->getContent());
+    }
+
+    private function pastorWithGroup(): array
+    {
+        $pastor = User::factory()->create(['status' => 'active', 'phone' => '08031234567']); $pastor->assignRole('pastor');
+        $cohort = \App\Models\Cohort::create(['name' => 'Test intake', 'starts_on' => today()->subMonths(3), 'ends_on' => today()->addMonths(3), 'is_active' => false]);
+        $group = StudentGroup::create(['name' => 'Group 9', 'number' => 9, 'pastor_id' => $pastor->id, 'cohort_id' => $cohort?->id, 'capacity' => 100]);
+        return [$pastor, $group];
+    }
+
+    public function test_pastor_adds_offline_student_and_runs_their_portal(): void
+    {
+        [$pastor, $group] = $this->pastorWithGroup();
+        // Without email, the pastor must manage the portal
+        $this->actingAs($pastor)->postJson('/api/pastor/students', ['name' => 'Mama Ekaette', 'phone' => '08099990000'])->assertStatus(422);
+        $id = $this->actingAs($pastor)->postJson('/api/pastor/students', ['name' => 'Mama Ekaette', 'phone' => '08099990000', 'managed_by_pastor' => true])
+            ->assertCreated()->assertJsonPath('group.name', 'Group 9')->json('id');
+        $s = User::find($id);
+        $this->assertNull($s->email);
+        $this->assertTrue($s->hasRole('student'));
+        $this->assertNotNull($s->matric_no);
+        $this->assertNotNull($s->accountability_group_id);
+
+        // Paper insight: a photo of the page for yesterday
+        $this->actingAs($pastor)->post("/api/pastor/students/$id/insights", ['date' => today()->subDay()->toDateString(), 'photo' => UploadedFile::fake()->image('page.jpg')], ['Accept' => 'application/json'])
+            ->assertCreated()->assertJsonPath('source', 'paper')->assertJsonPath('has_photo', true);
+        $insight = \App\Models\DailyInsight::where('user_id', $id)->first();
+        $this->actingAs($pastor)->get("/api/insights/{$insight->id}/photo")->assertOk();
+        // another pastor cannot see it
+        $other = User::factory()->create(); $other->assignRole('pastor');
+        $this->actingAs($other)->get("/api/insights/{$insight->id}/photo")->assertNotFound();
+        $this->actingAs($other)->postJson("/api/pastor/students/$id/withdraw", ['reason' => 'x'])->assertForbidden();
+
+        // Covenant time and a paper quiz score
+        $poll = \App\Models\CovenantPoll::create(['date' => today()->toDateString(), 'about_date' => today()->subDay()->toDateString(), 'question' => 'Did you?']);
+        $this->actingAs($pastor)->postJson("/api/pastor/students/$id/covenant", ['date' => today()->subDay()->toDateString(), 'observed' => true])->assertOk();
+        $this->assertTrue((bool) \App\Models\CovenantPollResponse::where('user_id', $id)->value('observed'));
+        $quiz = \App\Models\Quiz::create(['title' => 'Week 1', 'audience' => 'students', 'is_published' => true, 'student_group_id' => $group->id]);
+        $this->actingAs($pastor)->postJson("/api/pastor/students/$id/quiz-score", ['quiz_id' => $quiz->id, 'score' => 8, 'total' => 10])->assertOk();
+
+        $e = $this->actingAs($pastor)->getJson("/api/pastor/students/$id/engagement")->assertOk()->json();
+        $this->assertSame(80, $e['components']['quizzes']['rate']);
+        $this->assertSame(1, $e['components']['insight']['done']);
+        $this->assertSame(1, $e['rank_in_group']);
+    }
+
+    public function test_student_daily_insight_counts_once_a_day_with_minimum_words(): void
+    {
+        $s = $this->student();
+        $this->actingAs($s)->postJson('/api/me/insights', ['body' => 'Too short.'])->assertStatus(422);
+        $text = str_repeat('Today I understood that the Spirit leads those who wait. ', 6);
+        $this->actingAs($s)->postJson('/api/me/insights', ['body' => $text])->assertCreated()->assertJsonPath('source', 'online');
+        $this->actingAs($s)->postJson('/api/me/insights', ['body' => $text.' More.'])->assertCreated(); // editing today's
+        $this->assertSame(1, \App\Models\DailyInsight::where('user_id', $s->id)->count());
+        $this->actingAs($s)->postJson('/api/me/insights', ['body' => $text, 'date' => today()->subDays(3)->toDateString()])->assertStatus(422);
+        $r = $this->actingAs($s)->getJson('/api/me/insights')->assertOk();
+        $this->assertTrue($r->json('done_today'));
+        $this->assertSame(1, $r->json('streak'));
+        $this->actingAs($s)->getJson('/api/me/engagement')->assertOk()->assertJsonPath('components.insight.rate', 100);
+    }
+
+    public function test_withdraw_restore_and_absence_alert(): void
+    {
+        [$pastor, $group] = $this->pastorWithGroup();
+        $s = $this->student(['group_id' => $group->id, 'pastor_id' => $pastor->id, 'cohort_id' => $group->cohort_id, 'created_at' => now()->subMonths(2)]);
+        $other = $this->student(['group_id' => $group->id, 'pastor_id' => $pastor->id, 'cohort_id' => $group->cohort_id, 'created_at' => now()->subMonths(2)]);
+        foreach ([1, 2, 3, 4] as $w) {
+            \App\Models\AttendanceMark::create(['user_id' => $other->id, 'student_group_id' => $group->id, 'date' => today()->subWeeks($w)->toDateString(), 'status' => 'present']);
+        }
+        $alerts = $this->actingAs($pastor)->getJson('/api/pastor/alerts')->assertOk()->json('students');
+        $this->assertSame([$s->id], array_column($alerts, 'id'));
+        $this->assertSame(4, $alerts[0]['missed_in_a_row']);
+        $this->assertSame(1, app(\App\Services\StudentService::class)->sendAbsenceAlerts());
+        $this->assertSame(0, app(\App\Services\StudentService::class)->sendAbsenceAlerts()); // not twice
+        $this->assertSame(1, $pastor->notifications()->count());
+
+        $this->actingAs($pastor)->postJson("/api/pastor/students/{$s->id}/withdraw", ['reason' => 'Stopped coming'])->assertOk();
+        $s->refresh();
+        $this->assertNull($s->group_id);
+        $this->assertNotNull($s->withdrawn_at);
+        $this->assertSame(0, $this->actingAs($pastor)->getJson('/api/pastor/students')->json('total') - 1); // only $other listed
+        $this->assertSame(1, $this->actingAs($pastor)->getJson('/api/pastor/students?withdrawn=1')->json('total'));
+        $this->actingAs($pastor)->postJson("/api/pastor/students/{$s->id}/restore")->assertOk();
+        $this->assertSame($group->id, $s->fresh()->group_id);
+    }
+
+    public function test_camp_attendance_and_office_certification_list(): void
+    {
+        [$pastor, $group] = $this->pastorWithGroup();
+        $a = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
+        $b = $this->student(['group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
+        $camp = \App\Models\Camp::orderBy('position')->first();
+        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $a->id, 'attended' => true])->assertOk();
+        $this->actingAs($pastor)->postJson("/api/pastor/camps/{$camp->id}/attendance", ['user_id' => $b->id, 'attended' => false])->assertOk();
+        $this->actingAs($pastor)->getJson("/api/pastor/camps?camp_id={$camp->id}&group_id={$group->id}")->assertOk()->assertJsonCount(2, 'students');
+
+        $list = $this->actingAs($this->superAdmin())->getJson("/api/admin/engagement?cohort_id={$group->cohort_id}")->assertOk()->json();
+        $rows = collect($list['students'])->keyBy('user_id');
+        $this->assertSame(100, $rows[$a->id]['components']['camps']['rate']);
+        $this->assertSame(0, $rows[$b->id]['components']['camps']['rate']);
+        $this->assertSame(1, $rows[$a->id]['rank']);
+        $this->actingAs($this->superAdmin())->get("/api/admin/engagement?cohort_id={$group->cohort_id}&format=csv")->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8');
+    }
+
+    public function test_super_admin_adds_pastor_directly_and_student_by_hand(): void
+    {
+        $this->actingAs($this->superAdmin())->postJson('/api/admin/users', ['name' => 'Pst. Udo', 'email' => 'udo@example.org', 'password' => 'Secret-123', 'roles' => ['pastor']])->assertCreated();
+        $this->actingAs($this->superAdmin())->postJson('/api/admin/students', ['name' => 'Bassey Etim', 'phone' => '08012345678', 'email' => 'bassey@example.org'])
+            ->assertCreated()->assertJsonPath('roles.0.name', 'student');
     }
 }

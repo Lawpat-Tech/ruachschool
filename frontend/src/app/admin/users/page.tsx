@@ -1,6 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { AddStudentButton } from "@/components/StudentAdmin";
 import { Alert, Empty, Modal, Spinner, StatusBadge } from "@/components/ui";
 import { api, type Paginated } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -13,7 +14,9 @@ type G = { id: number; name: string; pastor?: { name: string } | null };
 type P = { id: number; name: string; students_count: number };
 
 function Inner() {
-  const { can, on } = useAuth();
+  const { can, on, hasRole } = useAuth();
+  const superAdmin = hasRole("super_admin");
+  const staffRoles = [...(superAdmin || !on("minister_must_be_student") ? ["pastor", "junior_minister"] : []), "admin", "chancellor", ...(superAdmin ? ["super_admin"] : [])];
   const sp = useSearchParams();
   const [role, setRole] = useState(sp.get("role") ?? "");
   const [status, setStatus] = useState(sp.get("status") ?? "");
@@ -45,7 +48,8 @@ function Inner() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-4xl font-bold uppercase text-wine">Students & Ruach ministers</h1>
-        {manage && <button onClick={() => setCreating(true)} className="btn-ghost">+ Add office account</button>}
+        {manage && <AddStudentButton endpoint="/admin/students" groups={groups ?? []} onAdded={reload} />}
+        {manage && <button onClick={() => setCreating(true)} className="btn-ghost">{superAdmin ? "+ Add pastor, minister or office account" : "+ Add office account"}</button>}
       </div>
       <div className="flex flex-wrap gap-3">
         <select value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }} className="input w-48" aria-label="Role">
@@ -111,7 +115,7 @@ function Inner() {
           <button className="btn-primary">Make Ruach minister</button>
         </form></Modal>}
 
-      {creating && <Modal title="Add office account" onClose={() => setCreating(false)}>
+      {creating && <Modal title={superAdmin ? "Add a Ruach pastor, minister or office account" : "Add office account"} onClose={() => setCreating(false)}>
         <form className="grid gap-4" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget);
           try { await api("/admin/users", { method: "POST", json: { name: fd.get("name"), email: fd.get("email"), phone: fd.get("phone"), password: fd.get("password"), roles: fd.getAll("roles") } }); setCreating(false); reload(); }
           catch (x) { alert((x as Error).message); } }}>
@@ -119,9 +123,11 @@ function Inner() {
           <input name="email" type="email" required placeholder="Email" className="input" aria-label="Email" />
           <input name="phone" placeholder="Phone" className="input" aria-label="Phone" />
           <input name="password" type="password" minLength={8} required placeholder="Temporary password (min 8)" className="input" aria-label="Password" />
-          <p className="text-xs text-muted">For office staff. Group pastors and other Ruach ministers must first have been students: find them in the list and use “Make Ruach minister”{on("minister_must_be_student") ? "" : " (this rule is switched off at the moment)"}.</p>
+          <p className="text-xs text-muted">{superAdmin
+            ? "As Super Admin you can add Ruach pastors (group pastors and assistants) and Junior ministers directly. Assign them to a group under Groups. Someone who was already a student is better made a minister from the list (“Make Ruach minister”) to keep their record."
+            : <>For office staff. Group pastors and other Ruach ministers must first have been students: find them in the list and use “Make Ruach minister”{on("minister_must_be_student") ? "" : " (this rule is switched off at the moment)"}.</>}</p>
           <fieldset className="flex flex-wrap gap-4 text-sm"><legend className="label">Roles</legend>
-            {[...(on("minister_must_be_student") ? [] : ["pastor", "junior_minister"]), "admin", "chancellor", "super_admin"].map((r) => <label key={r} className="flex items-center gap-2"><input type="checkbox" name="roles" value={r} className="accent-wine" />{r.replace("_", " ")}</label>)}</fieldset>
+            {staffRoles.map((r) => <label key={r} className="flex items-center gap-2"><input type="checkbox" name="roles" value={r} className="accent-wine" />{r.replace("_", " ")}</label>)}</fieldset>
           <button className="btn-primary">Create account</button>
         </form></Modal>}
     </div>

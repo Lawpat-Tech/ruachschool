@@ -19,6 +19,9 @@ export default function Settings() {
     const json = { ...f, registration_fee: Math.round(Number(f.registration_fee_naira) * 100), junior_fee: Math.round(Number(f.junior_fee_naira) * 100),
       group_capacity: Number(f.group_capacity), max_groups: Number(f.max_groups), accountability_size: Number(f.accountability_size), youtube_enabled: f.youtube_enabled === "on" };
     delete (json as Record<string, unknown>).registration_fee_naira; delete (json as Record<string, unknown>).junior_fee_naira;
+    const ew: Record<string, number> = {};
+    for (const k of ["attendance", "covenant", "insight", "camps", "quizzes"]) { ew[k] = Number(f[`w_${k}`] ?? 0); delete (json as Record<string, unknown>)[`w_${k}`]; }
+    Object.assign(json, { engagement_weights: ew, certificate_threshold: Number(f.certificate_threshold), insight_min_words: Number(f.insight_min_words), absence_alert_weeks: Number(f.absence_alert_weeks) });
     try { setData(await api<S>("/admin/settings", { method: "PUT", json })); setMsg({ kind: "success", text: "Settings saved." }); }
     catch (x) { setMsg({ kind: "error", text: (x as Error).message }); }
   }
@@ -95,6 +98,16 @@ export default function Settings() {
         <div><label className="label" htmlFor="s-late">Late after</label><input id="s-late" name="late_after" type="time" defaultValue={v("late_after")} className="input" /><p className="mt-1 text-xs text-muted">Arriving after this time is recorded as late (still attended).</p></div>
         <div><label className="label" htmlFor="s-poll">Covenant time poll opens at</label><input id="s-poll" name="covenant_poll_time" type="time" defaultValue={v("covenant_poll_time")} className="input" /></div>
         <div className="sm:col-span-3"><label className="label" htmlFor="s-po">Prophet offering note (shown to students)</label><input id="s-po" name="prophet_offering_note" defaultValue={v("prophet_offering_note")} className="input" /></div>
+      </section>
+      <section className="card grid gap-4 sm:grid-cols-5">
+        <h2 className="text-2xl font-semibold sm:col-span-5">Engagement &amp; certification</h2>
+        <p className="text-sm text-muted sm:col-span-5">Each student&apos;s engagement is a weighted average of these. Weights are relative (they need not add up to 100); set one to 0 to leave it out.</p>
+        {([["attendance", "Attendance"], ["covenant", "Covenant time"], ["insight", "Daily insight"], ["camps", "Camp attendance"], ["quizzes", "Quiz scores"]] as const).map(([k, label]) => (
+          <div key={k}><label className="label" htmlFor={`w-${k}`}>{label}</label>
+            <input id={`w-${k}`} name={`w_${k}`} type="number" min={0} max={100} defaultValue={(data.engagement_weights as unknown as Record<string, number> | null)?.[k] ?? 0} className="input" /></div>))}
+        <div><label className="label" htmlFor="s-thr">Certificate pass mark (%)</label><input id="s-thr" name="certificate_threshold" type="number" min={1} max={100} defaultValue={v("certificate_threshold")} className="input" /></div>
+        <div><label className="label" htmlFor="s-words">Daily insight: fewest words</label><input id="s-words" name="insight_min_words" type="number" min={1} max={500} defaultValue={v("insight_min_words")} className="input" /></div>
+        <div className="sm:col-span-2"><label className="label" htmlFor="s-abs">Alert pastors after this many missed meetings in a row</label><input id="s-abs" name="absence_alert_weeks" type="number" min={2} max={12} defaultValue={v("absence_alert_weeks")} className="input" /></div>
       </section>
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       <button className="btn-primary">Save settings</button>

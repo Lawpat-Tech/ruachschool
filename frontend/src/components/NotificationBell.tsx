@@ -51,6 +51,7 @@ export default function NotificationBell() {
     else if (n.kind === "quiz" && n.ref_id) router.push(`/dashboard/quizzes/${n.ref_id}`);
     else if (n.kind === "audio") router.push("/dashboard/audio");
     else if (n.kind === "covenant_poll") router.push("/dashboard#covenant");
+    else if (n.kind === "absence_alert" && n.ref_id) router.push(`/pastor/students/${n.ref_id}`);
     else if (n.kind === "accountability") router.push("/dashboard#accountability");
   }
 

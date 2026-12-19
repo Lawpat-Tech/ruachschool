@@ -40,3 +40,9 @@ Schedule::command('ruach:covenant-poll')->everyMinute()
 
 // Tells the web fallback (App\Http\Middleware\WebTick) that a real cron job is running the scheduler.
 Schedule::call(fn () => \Illuminate\Support\Facades\Cache::put('ruach:cron-seen', true, 300))->everyMinute()->name('ruach:cron-heartbeat');
+
+// Tell group pastors about students who missed the last 4 meetings in a row (number in Settings).
+Artisan::command('ruach:absence-alerts', function () {
+    $this->info(app(\App\Services\StudentService::class)->sendAbsenceAlerts().' alert(s) sent.');
+})->purpose('Alert group pastors about students missing meetings in a row');
+Schedule::command('ruach:absence-alerts')->dailyAt('15:00');

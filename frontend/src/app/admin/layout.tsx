@@ -4,6 +4,8 @@ import DashboardShell from "@/components/DashboardShell";
 const nav = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/analytics", label: "Analytics", perm: "students.view_all" },
+  { href: "/admin/engagement", label: "Engagement & certification", perm: "students.view_all" },
+  { href: "/admin/camps", label: "Camp attendance", perm: "students.view_all" },
   { href: "/admin/attendance", label: "Attendance register", perm: "students.view_all", feature: "attendance_register" },
   { href: "/admin/collectibles", label: "Collectibles", perm: "students.view_all", feature: "collectibles" },
   { href: "/admin/covenant", label: "Covenant time poll", perm: "students.view_all", feature: "covenant_poll" },

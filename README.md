@@ -180,6 +180,25 @@ student gets a notification; the answer is one tap on the dashboard and is recor
 office see who observed, who did not and who has not answered, with a WhatsApp link to follow up. The scheduler
 (`php artisan schedule:work`) must be running. Switch: *Daily Covenant time poll*.
 
+## Daily insight, engagement and certification
+
+- **Daily insight:** after reading the day's devotional, each student writes what they understood in their own words (at least
+  30 words; set in *Settings*). It can be written on the dashboard, on *Daily insight*, or in the box under the devotional.
+  Each day counts once (yesterday's can still be sent until 12 noon). Students see their streak and every insight so far.
+- **Students without a smartphone:** the pastor (or the office) adds them by hand, with "No smartphone: I manage this portal"
+  ticked (email is then optional). On the student's profile the pastor records paper insights (typed or a photo of the page),
+  Covenant time answers and paper quiz scores.
+- **Engagement** = weighted average of attendance (30), Covenant time (20), daily insight (25), camp attendance (10) and quiz
+  scores (15). It counts from the intake's start date or the day the student joined. Students see their score and rank on the
+  dashboard; pastors see *Engagement & ranking*; the office sees *Engagement & certification* with a CSV of who qualifies
+  (70% by default). Weights and the pass mark are in *Settings*. Camp attendance is marked under *Camp attendance*.
+- **Absence alerts:** after 4 missed meetings in a row (set in *Settings*) the group pastor and assistants get a notification
+  and the student appears at the top of *My students*. Pastors can withdraw a student (records kept, can be restored),
+  change the accountability leader, and call or WhatsApp the student.
+- **WhatsApp:** students message their group pastor, assistants and accountability partners from the dashboard; WhatsApp opens
+  with a short introduction already typed (name, matric number, group).
+- The Super Admin can add Ruach pastors and ministers directly (*Students & ministers → Add pastor, minister or office account*).
+
 ## Monthly seed and Prophet offering
 
 Students give at *Giving*: online with Paystack, or by bank transfer with a proof upload that the office confirms. The office can

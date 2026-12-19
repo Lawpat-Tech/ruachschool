@@ -22,6 +22,8 @@ class DashboardController extends Controller
             'devotional_done_today' => $today ? DevotionalEntry::where('devotional_id', $today->id)->where('user_id', $u->id)->exists() : false,
             'classes_attended' => Attendance::where('user_id', $u->id)->count(),
             'devotionals_completed' => DevotionalEntry::where('user_id', $u->id)->count(),
+            'insights_submitted' => \App\Models\DailyInsight::where('user_id', $u->id)->count(),
+            'insight_done_today' => \App\Models\DailyInsight::where('user_id', $u->id)->whereDate('date', today())->exists(),
             'audio_unlocked' => AudioMessage::whereNotNull('published_at')->where('required_level', '<=', $u->level)->count(),
             'audio_total' => AudioMessage::whereNotNull('published_at')->count(),
         ];
@@ -109,6 +111,14 @@ class DashboardController extends Controller
             ['devotional_id' => $devotional->id, 'user_id' => $r->user()->id],
             ['journal' => $data['journal'] ?? null, 'completed_at' => now()]
         );
+        // A journal written on the day (or yesterday's before noon) is that day's daily insight.
+        $date = $devotional->date->toDateString();
+        $inWindow = $date === today()->toDateString() || ($date === today()->subDay()->toDateString() && now()->hour < 12);
+        $min = (int) \App\Models\Setting::get('insight_min_words');
+        if ($inWindow && \App\Http\Controllers\Api\InsightController::words($data['journal'] ?? '') >= max(1, $min)) {
+            app(\App\Http\Controllers\Api\InsightController::class)->save($r->user(), $date, $data['journal'], null, $devotional->id, 'online', null);
+            $entry->setAttribute('insight_recorded', true);
+        }
         return $entry;
     }
 }
