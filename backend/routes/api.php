@@ -29,6 +29,7 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::post('registrations/{reference}/proof', [RegistrationController::class, 'uploadProof']);
 });
 Route::get('registrations/{reference}', [RegistrationController::class, 'status']);
+Route::get('referrals/{code}', [RegistrationController::class, 'referrer'])->middleware('throttle:60,1');
 Route::post('registrations/{reference}/verify', [RegistrationController::class, 'verify'])->middleware('throttle:20,1');
 Route::post('paystack/webhook', [RegistrationController::class, 'webhook']);
 
@@ -72,6 +73,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/attendance', [RecordController::class, 'attendance']);
     Route::get('me/insights', [\App\Http\Controllers\Api\InsightController::class, 'mine']);
     Route::post('me/insights', [\App\Http\Controllers\Api\InsightController::class, 'store'])->middleware('throttle:30,1');
+    Route::get('me/referrals', [\App\Http\Controllers\Api\ReferralController::class, 'mine']);
+    Route::post('me/referrals/{registration}/pay', [\App\Http\Controllers\Api\ReferralController::class, 'pay'])->middleware('throttle:20,1');
     Route::get('me/camps', [\App\Http\Controllers\Api\CampController::class, 'mine']);
     Route::post('me/camps/{camp}/response', [\App\Http\Controllers\Api\CampController::class, 'respond'])->middleware('throttle:30,1');
     Route::get('me/reasons', [\App\Http\Controllers\Api\CampController::class, 'myReasons']);
@@ -195,6 +198,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('camps', [\App\Http\Controllers\Api\CampController::class, 'sheet']);
         Route::post('camps/{camp}/attendance', [\App\Http\Controllers\Api\CampController::class, 'mark']);
         Route::post('camps/{camp}/attendance/rest', [\App\Http\Controllers\Api\CampController::class, 'markRest']);
+        Route::get('referrals', [\App\Http\Controllers\Api\ReferralController::class, 'pastor']);
         Route::get('reasons', [\App\Http\Controllers\Api\CampController::class, 'reasonsList']);
         Route::post('reasons/request', [\App\Http\Controllers\Api\CampController::class, 'requestReasons']);
     });
@@ -219,6 +223,7 @@ Route::middleware('auth:sanctum')->group(function () {
         });
         Route::get('analytics', [RecordController::class, 'officeAnalytics'])->middleware('permission:students.view_all');
         Route::get('engagement', [\App\Http\Controllers\Api\Admin\EngagementController::class, 'index'])->middleware('permission:students.view_all');
+        Route::get('referrals', [\App\Http\Controllers\Api\ReferralController::class, 'office'])->middleware('permission:students.view_all');
         Route::post('students', [\App\Http\Controllers\Api\Admin\EngagementController::class, 'storeStudent'])->middleware('permission:users.manage');
         Route::middleware('permission:giving.manage')->group(function () {
             Route::get('giving', [GivingController::class, 'index']);

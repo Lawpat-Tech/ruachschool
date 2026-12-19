@@ -580,6 +580,7 @@ class ComposerStaticInitcda2add6397422fb1a2eb5b9207f1575
         'App\\Http\\Controllers\\Api\\Pastor\\StudentController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/Pastor/StudentController.php',
         'App\\Http\\Controllers\\Api\\ProfileController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ProfileController.php',
         'App\\Http\\Controllers\\Api\\PublicController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicController.php',
+        'App\\Http\\Controllers\\Api\\ReferralController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ReferralController.php',
         'App\\Http\\Controllers\\Api\\RegistrationController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/RegistrationController.php',
         'App\\Http\\Controllers\\Api\\Student\\DashboardController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/Student/DashboardController.php',
         'App\\Http\\Controllers\\Api\\Student\\RecordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/Student/RecordController.php',

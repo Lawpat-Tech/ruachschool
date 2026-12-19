@@ -32,12 +32,22 @@ class RegistrationController extends Controller
             'occupation' => 'nullable|string|max:120',
             'how_heard' => 'nullable|string|max:160',
             'expectations' => 'nullable|string|max:2000',
-            'payment_method' => 'required|in:paystack,transfer',
+            'payment_method' => 'required|in:paystack,transfer,sponsor',
+            'ref' => 'nullable|string|max:12',
             'is_returning' => 'boolean',
             'first_attended_year' => 'required_if_accepted:is_returning|nullable|integer|min:2000|max:'.now()->year,
             'agree' => 'accepted',
         ]);
         unset($data['agree']);
+        // Referral link: ?ref=CODE. "My referrer will pay for me" needs a valid referrer.
+        $referrer = ! empty($data['ref']) ? \App\Models\User::where('referral_code', strtoupper($data['ref']))->first() : null;
+        unset($data['ref']);
+        if ($data['payment_method'] === 'sponsor') {
+            abort_unless($referrer, 422, 'Asking your referrer to pay needs a referral link.');
+            $data['payment_method'] = 'paystack';
+            $data['sponsor_requested'] = true;
+        }
+        $data['referred_by_id'] = $referrer?->id;
         $data['is_returning'] = (bool) ($data['is_returning'] ?? false);
         if (! $data['is_returning']) $data['first_attended_year'] = null;
         $data['email'] = strtolower($data['email']);
@@ -49,9 +59,16 @@ class RegistrationController extends Controller
             'currency' => Setting::get('currency'),
             'status' => 'pending',
         ]);
+        if ($referrer) {
+            $referrer->notify(new \App\Notifications\GroupActivity('referral', $reg->sponsor_requested
+                ? "{$reg->full_name} registered with your referral link and is asking you to help pay their registration."
+                : "{$reg->full_name} registered with your referral link.", null, $reg->id));
+        }
 
         return response()->json([
             'reference' => $reg->reference,
+            'sponsor_requested' => (bool) $reg->sponsor_requested,
+            'referrer' => $referrer?->name,
             'amount' => $reg->amount,
             'currency' => $reg->currency,
             'email' => $reg->email,
@@ -116,6 +133,13 @@ class RegistrationController extends Controller
             'reference' => $reg->reference, 'amount' => $reg->amount, 'currency' => $reg->currency, 'email' => $reg->email,
             'payment_method' => $reg->payment_method, 'paystack_public_key' => $paystack->publicKey(),
         ], 201);
+    }
+
+    /** Public: whose referral link this is (first name only). */
+    public function referrer(string $code)
+    {
+        $u = \App\Models\User::where('referral_code', strtoupper($code))->firstOrFail();
+        return ['name' => $u->name, 'code' => $u->referral_code];
     }
 
     /** Called by the frontend after the Paystack popup reports success. Verified server-side. */

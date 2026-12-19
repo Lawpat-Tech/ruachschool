@@ -55,6 +55,7 @@ return array(
     'App\\Http\\Controllers\\Api\\Pastor\\StudentController' => $baseDir . '/app/Http/Controllers/Api/Pastor/StudentController.php',
     'App\\Http\\Controllers\\Api\\ProfileController' => $baseDir . '/app/Http/Controllers/Api/ProfileController.php',
     'App\\Http\\Controllers\\Api\\PublicController' => $baseDir . '/app/Http/Controllers/Api/PublicController.php',
+    'App\\Http\\Controllers\\Api\\ReferralController' => $baseDir . '/app/Http/Controllers/Api/ReferralController.php',
     'App\\Http\\Controllers\\Api\\RegistrationController' => $baseDir . '/app/Http/Controllers/Api/RegistrationController.php',
     'App\\Http\\Controllers\\Api\\Student\\DashboardController' => $baseDir . '/app/Http/Controllers/Api/Student/DashboardController.php',
     'App\\Http\\Controllers\\Api\\Student\\RecordController' => $baseDir . '/app/Http/Controllers/Api/Student/RecordController.php',
