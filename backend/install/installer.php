@@ -12,7 +12,7 @@ $base = dirname(__DIR__);
 $envFile = $base.'/.env';
 $marker = $base.'/storage/app/installed.json';
 
-if (is_file($marker) || is_file($envFile)) { header('Location: /'); exit; }
+if (is_file($marker)) { header('Location: /'); exit; }
 
 // Anything that is not the setup page itself (a stylesheet, an API call…) gets a plain answer.
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
@@ -203,9 +203,9 @@ $cron = 'cd '.$base.' && php artisan schedule:run >> /dev/null 2>&1';
     <a class="btn" href="/login">Go to sign in</a>
   </section>
   <section>
-    <h2>Recommended: one cron job</h2>
-    <p class="hint">Timed jobs (messages, the 6 AM Covenant time poll, Saturday birthdays) already run while people use the site.
-      For them to run on time even when nobody is visiting, add this in hPanel → Advanced → Cron Jobs, set to run every minute:</p>
+    <h2>Last step: add the cron job</h2>
+    <p class="hint">It keeps the 6 AM Covenant time poll, Saturday birthdays, scheduled messages and email/SMS/WhatsApp sending on time.
+      In hPanel → Advanced → Cron Jobs, add a <strong>Custom</strong> job that runs <strong>every minute</strong> with this command:</p>
     <p><code><?= e($cron) ?></code></p>
   </section>
 <?php else: ?>
@@ -223,7 +223,7 @@ $cron = 'cd '.$base.' && php artisan schedule:run >> /dev/null 2>&1';
     <?php if (! $serverOk): ?><p class="err">Something above needs fixing first. On Hostinger: hPanel → Advanced → PHP Configuration → choose PHP 8.3 or newer and turn on the missing extensions, then reload this page.</p><?php endif; ?>
   </section>
 
-  <form method="post" action="/install" autocomplete="off">
+  <form id="setup" method="post" action="/install" autocomplete="off" novalidate>
     <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
 
     <section>
@@ -249,10 +249,10 @@ $cron = 'cd '.$base.' && php artisan schedule:run >> /dev/null 2>&1';
       <h2>3. Super Admin</h2>
       <p class="hint">The first account, with full control. You can add other admins and ministers after signing in.</p>
       <label for="admin_name">Name</label><input id="admin_name" name="admin_name" value="<?= e($old['admin_name']) ?>">
-      <label for="admin_email">Email</label><input id="admin_email" name="admin_email" type="email" value="<?= e($old['admin_email']) ?>">
+      <label for="admin_email">Email</label><input id="admin_email" name="admin_email" value="<?= e($old['admin_email']) ?>">
       <div class="row">
-        <div><label for="admin_password">Password (12+ characters)</label><input id="admin_password" name="admin_password" type="password" minlength="12" autocomplete="new-password"></div>
-        <div><label for="admin_password2">Type it again</label><input id="admin_password2" name="admin_password2" type="password" minlength="12" autocomplete="new-password"></div>
+        <div><label for="admin_password">Password (12+ characters)</label><input id="admin_password" name="admin_password" type="password" autocomplete="new-password"></div>
+        <div><label for="admin_password2">Type it again</label><input id="admin_password2" name="admin_password2" type="password" autocomplete="new-password"></div>
       </div>
     </section>
 
@@ -271,10 +271,20 @@ $cron = 'cd '.$base.' && php artisan schedule:run >> /dev/null 2>&1';
       <label for="mail_from">Send from (optional, defaults to the address above)</label><input id="mail_from" name="mail_from" value="<?= e($old['mail_from']) ?>">
     </section>
 
-    <button type="submit" <?= $serverOk ? '' : 'disabled' ?>>Install Ruach School</button>
+    <?php if (! $serverOk): ?><p class="err">The Install button will not work until every item in “1. Server check” shows a green ✓. Scroll up to see which one is red.</p><?php endif; ?>
+    <?php if ($errors): ?><div class="err"><?php foreach ($errors as $er) echo '<div>'.e($er).'</div>'; ?></div><?php endif; ?>
+    <button id="go" type="submit">Install Ruach School</button>
+    <p id="wait" class="hint" style="display:none"><strong>Installing… this can take up to two minutes. Please keep this page open.</strong></p>
     <p class="hint">This takes up to a minute. Site address: <code><?= e($siteUrl) ?></code></p>
   </form>
 <?php endif; ?>
 </main>
+<script>
+  var f = document.getElementById('setup');
+  if (f) f.addEventListener('submit', function () {
+    var b = document.getElementById('go'); b.textContent = 'Installing…'; b.style.opacity = .6; b.style.pointerEvents = 'none';
+    document.getElementById('wait').style.display = 'block';
+  });
+</script>
 </body>
 </html>

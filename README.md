@@ -1,4 +1,4 @@
-# Ruach School — ready-to-run release (202612190837-c2bdcb5)
+# Ruach School — ready-to-run release (202612191014-d8188bf)
 
 Built automatically from `main` by `scripts/build-release.sh`. Do not edit this branch by hand.
 
