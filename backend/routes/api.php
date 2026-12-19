@@ -72,6 +72,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/attendance', [RecordController::class, 'attendance']);
     Route::get('me/insights', [\App\Http\Controllers\Api\InsightController::class, 'mine']);
     Route::post('me/insights', [\App\Http\Controllers\Api\InsightController::class, 'store'])->middleware('throttle:30,1');
+    Route::get('me/camps', [\App\Http\Controllers\Api\CampController::class, 'mine']);
+    Route::post('me/camps/{camp}/response', [\App\Http\Controllers\Api\CampController::class, 'respond'])->middleware('throttle:30,1');
+    Route::get('me/reasons', [\App\Http\Controllers\Api\CampController::class, 'myReasons']);
+    Route::post('me/reasons', [\App\Http\Controllers\Api\CampController::class, 'giveReason'])->middleware('throttle:30,1');
     Route::get('insights/{insight}/photo', [\App\Http\Controllers\Api\InsightController::class, 'photo']);
     Route::get('me/engagement', fn (\Illuminate\Http\Request $r) => app(\App\Services\EngagementService::class)->forStudent($r->user()));
     Route::get('me/covenant-poll', [RecordController::class, 'covenant']);
@@ -188,8 +192,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('students/{id}/engagement', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'engagement']);
         Route::get('engagement', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'ranking']);
         Route::get('alerts', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'alerts']);
-        Route::get('camps', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'camps']);
-        Route::post('camps/{camp}/attendance', [\App\Http\Controllers\Api\Pastor\ManageController::class, 'markCamp']);
+        Route::get('camps', [\App\Http\Controllers\Api\CampController::class, 'sheet']);
+        Route::post('camps/{camp}/attendance', [\App\Http\Controllers\Api\CampController::class, 'mark']);
+        Route::post('camps/{camp}/attendance/rest', [\App\Http\Controllers\Api\CampController::class, 'markRest']);
+        Route::get('reasons', [\App\Http\Controllers\Api\CampController::class, 'reasonsList']);
+        Route::post('reasons/request', [\App\Http\Controllers\Api\CampController::class, 'requestReasons']);
     });
 
     // Admin back office
@@ -249,6 +256,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put('cohorts/{cohort}', [Admin\ContentController::class, 'saveCohort']);
             Route::get('camps', [Admin\ContentController::class, 'camps']);
             Route::put('camps/{camp}', [Admin\ContentController::class, 'updateCamp']);
+            Route::get('camp-dates', [\App\Http\Controllers\Api\CampController::class, 'datesFor']);
+            Route::post('camps/{camp}/date', [\App\Http\Controllers\Api\CampController::class, 'setDate']);
             Route::get('sessions', [Admin\ContentController::class, 'sessions']);
             Route::post('sessions', [Admin\ContentController::class, 'saveSession']);
             Route::put('sessions/{session}', [Admin\ContentController::class, 'saveSession']);

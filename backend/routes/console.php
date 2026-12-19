@@ -46,3 +46,9 @@ Artisan::command('ruach:absence-alerts', function () {
     $this->info(app(\App\Services\StudentService::class)->sendAbsenceAlerts().' alert(s) sent.');
 })->purpose('Alert group pastors about students missing meetings in a row');
 Schedule::command('ruach:absence-alerts')->dailyAt('15:00');
+
+Artisan::command('ruach:reason-reminders', function () {
+    $n = app(\App\Services\ReasonService::class)->sendCampReminders();
+    $this->info("Reminded {$n} student(s) to give reasons for camp absence or lateness.");
+})->purpose('Remind students to explain camp absences and lateness');
+Schedule::command('ruach:reason-reminders')->dailyAt('16:00');

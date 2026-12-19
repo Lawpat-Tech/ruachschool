@@ -44,7 +44,9 @@ class DatabaseSeeder extends Seeder
             ['Kratos Camp', 'kratos', 2, 2, 5, 'Held in month 5. Kratos — dominion power: submission, transformation and spiritual authority.'],
             ['Camp 3', 'camp-3', 3, 3, null, 'The mantle: impartation and power to dominate. (Set this camp\'s name and month in Admin → Cohorts & camps.)'],
         ] as [$n, $s, $pos, $lvl, $month, $d]) {
-            Camp::firstOrCreate(['slug' => $s], ['name' => $n, 'position' => $pos, 'level' => $lvl, 'month' => $month, 'description' => $d]);
+            // Alpha: Thursday–Saturday; Kratos (and the third camp until set): Friday–Saturday. Morning and evening sessions each day.
+            Camp::firstOrCreate(['slug' => $s], ['name' => $n, 'position' => $pos, 'level' => $lvl, 'month' => $month, 'description' => $d,
+                'days' => $s === 'alpha' ? 3 : 2, 'first_day' => $s === 'alpha' ? 'thursday' : 'friday']);
         }
 
         $cohort = Cohort::firstOrCreate(['name' => '2027 First Cohort'],

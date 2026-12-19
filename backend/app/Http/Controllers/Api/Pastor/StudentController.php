@@ -46,7 +46,7 @@ class StudentController extends Controller
             'attendance' => Attendance::with('classSession:id,title,held_on')->where('user_id', $s->id)->latest('joined_at')->get(),
             'devotionals' => DevotionalEntry::with('devotional:id,title,date')->where('user_id', $s->id)->latest('completed_at')->limit(30)->get(),
             'attendance_stats' => app(\App\Services\AttendanceService::class)->statsFor($s),
-            'marks' => \App\Models\AttendanceMark::where('user_id', $s->id)->orderByDesc('date')->limit(26)->get(['date', 'status', 'arrived_at']),
+            'marks' => \App\Models\AttendanceMark::where('user_id', $s->id)->orderByDesc('date')->limit(26)->get(['id', 'date', 'status', 'arrived_at', 'reason', 'reason_requested_at']),
             'accountability' => $s->accountabilityGroup ? [
                 'id' => $s->accountabilityGroup->id, 'name' => $s->accountabilityGroup->name, 'number' => $s->accountabilityGroup->number,
                 'leader_id' => $s->accountabilityGroup->leader_id,

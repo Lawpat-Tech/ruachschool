@@ -1,1 +1,0 @@
-(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[109],{974:(e,t,a)=>{Promise.resolve().then(a.bind(a,4458))},4458:(e,t,a)=>{"use strict";a.r(t),a.d(t,{default:()=>r});var s=a(5155),n=a(3195);function r(){return(0,s.jsx)(n.LN,{path:"/pastor/analytics",title:"My group at a glance"})}}},e=>{e.O(0,[2619,3195,8441,1255,7358],()=>e(e.s=974)),_N_E=e.O()}]);

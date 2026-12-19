@@ -18,13 +18,13 @@ class RecordController extends Controller
     public function attendance(Request $r, AttendanceService $att)
     {
         $u = $r->user();
-        $marks = AttendanceMark::where('user_id', $u->id)->orderByDesc('date')->limit(60)->get(['date', 'status', 'arrived_at', 'note']);
+        $marks = AttendanceMark::where('user_id', $u->id)->orderByDesc('date')->limit(60)->get(['id', 'date', 'status', 'arrived_at', 'note', 'reason']);
         $got = Collectible::where('user_id', $u->id)->pluck('collected_at', 'item');
         return [
             'enabled' => ['attendance' => Feature::on('attendance_register'), 'collectibles' => Feature::on('collectibles')],
             'starts_at' => $att->startsAt(), 'late_after' => $att->cutoff(),
             'stats' => $att->statsFor($u),
-            'marks' => $marks->map(fn ($m) => ['date' => $m->date, 'status' => $m->status, 'arrived_at' => $m->arrived_at ? substr($m->arrived_at, 0, 5) : null, 'note' => $m->note]),
+            'marks' => $marks->map(fn ($m) => ['date' => $m->date, 'status' => $m->status, 'arrived_at' => $m->arrived_at ? substr($m->arrived_at, 0, 5) : null, 'note' => $m->note, 'id' => $m->id, 'reason' => $m->reason]),
             'collectibles' => collect(Collectible::items())->map(fn ($label, $k) => ['item' => $k, 'label' => $label, 'collected_at' => $got[$k] ?? null])->values(),
         ];
     }

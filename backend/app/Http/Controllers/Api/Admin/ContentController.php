@@ -35,7 +35,8 @@ class ContentController extends Controller
 
     public function updateCamp(Request $r, Camp $camp)
     {
-        $camp->update($r->validate(['name' => 'required|string|max:80', 'description' => 'nullable|string', 'level' => 'integer|min:0|max:20', 'month' => 'nullable|integer|min:1|max:6']));
+        $camp->update($r->validate(['name' => 'required|string|max:80', 'description' => 'nullable|string', 'level' => 'integer|min:0|max:20', 'month' => 'nullable|integer|min:1|max:6',
+            'days' => 'integer|min:1|max:7', 'first_day' => 'in:'.implode(',', Camp::WEEKDAYS)]));
         return $camp;
     }
 
