@@ -5,8 +5,11 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// First visit: until the site has a settings file (.env), show the setup page instead.
-if (! is_file(__DIR__.'/../.env') && ! is_file(__DIR__.'/../storage/app/installed.json') && is_file(__DIR__.'/../install/installer.php')) {
+// First visit on a release copy: show the setup page until setup has fully finished.
+// (Local development has no RELEASE file and a hand-made .env, so it never sees it.)
+$ruachFresh = ! is_file(__DIR__.'/../storage/app/installed.json')
+    && (is_file(__DIR__.'/../RELEASE') || ! is_file(__DIR__.'/../.env'));
+if ($ruachFresh && is_file(__DIR__.'/../install/installer.php')) {
     require __DIR__.'/../install/installer.php';
     exit;
 }
