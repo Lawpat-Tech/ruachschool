@@ -212,6 +212,16 @@ office see who observed, who did not and who has not answered, with a WhatsApp l
   reason used. Pastors and the office see every reason under *Lateness & absence reasons*, on the register, camp sheet and
   student profile, and can ask for any missing reason (one student or everyone) with a notification.
 
+## Referrals and sponsoring
+
+- Every student, Fellow and Ruach pastor has a referral link (*Invite & sponsor* / *Referrals*), with Copy and WhatsApp share.
+  Whoever applies through it is counted for them; the application form shows "You were invited by …".
+- An applicant who cannot pay can choose "Ask [referrer] to help me pay". The referrer is notified and can pay for them from
+  their dashboard (Paystack, or bank transfer with proof that the office confirms). The record shows who paid.
+- Counts: invited, registered (paid) and paid-for. Referrers are ranked by registered referrals (🥇🥈🥉) for recognition.
+  Pastors see referred students in their groups and who referred them; the office (admin, chancellor, Super Admin) sees
+  every referrer ranked (CSV) and every referred application.
+
 ## Monthly seed and Prophet offering
 
 Students give at *Giving*: online with Paystack, or by bank transfer with a proof upload that the office confirms. The office can

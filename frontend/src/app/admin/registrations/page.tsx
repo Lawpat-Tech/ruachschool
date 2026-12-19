@@ -6,7 +6,7 @@ import { API_URL, api, fmtDate, getToken, naira, type Paginated } from "@/lib/ap
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/hooks";
 
-type R = { id: number; reference: string; first_name: string; last_name: string; email: string; phone: string; country: string; attendance_mode: string;
+type R = { referrer?: { name: string } | null; sponsor?: { name: string } | null; sponsor_requested?: boolean; id: number; reference: string; first_name: string; last_name: string; email: string; phone: string; country: string; attendance_mode: string;
   amount: number; currency: string; payment_method: string; programme?: string; junior?: { children?: { first_name: string; last_name: string }[] } | null; status: string; created_at: string; has_proof: boolean; cohort?: { name: string } };
 
 function Inner() {
@@ -40,7 +40,8 @@ function Inner() {
           <thead><tr><th>Applicant</th><th>Country / mode</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th /></tr></thead>
           <tbody>{data.data.map((r) => (
             <tr key={r.id}>
-              <td><p className="font-semibold">{r.first_name} {r.last_name}{r.programme === "junior" && <span className="badge ml-2 bg-orange-100 text-orange-900">Ruach Junior</span>}</p>{r.programme === "junior" && <p className="text-xs">Children: {r.junior?.children?.map((c) => `${c.first_name} ${c.last_name}`).join(", ")}</p>}<p className="text-xs text-muted">{r.email} · {r.phone}</p><p className="font-mono text-xs text-muted">{r.reference}</p></td>
+              <td><p className="font-semibold">{r.first_name} {r.last_name}{r.programme === "junior" && <span className="badge ml-2 bg-orange-100 text-orange-900">Ruach Junior</span>}</p>{r.programme === "junior" && <p className="text-xs">Children: {r.junior?.children?.map((c) => `${c.first_name} ${c.last_name}`).join(", ")}</p>}<p className="text-xs text-muted">{r.email} · {r.phone}</p><p className="font-mono text-xs text-muted">{r.reference}</p>
+                {r.referrer && <p className="text-xs">🤝 Referred by <strong>{r.referrer.name}</strong>{r.sponsor ? ` · paid by ${r.sponsor.name}` : r.sponsor_requested ? " · asked referrer to pay" : ""}</p>}</td>
               <td>{r.country}<p className="text-xs text-muted">{r.attendance_mode}</p></td>
               <td>{naira(r.amount, r.currency)}</td><td>{r.payment_method}</td><td><StatusBadge status={r.status} /></td><td className="whitespace-nowrap">{fmtDate(r.created_at)}</td>
               <td className="space-x-2 whitespace-nowrap text-right">

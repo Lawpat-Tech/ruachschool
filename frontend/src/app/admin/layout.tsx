@@ -12,6 +12,7 @@ const nav = [
   { href: "/admin/covenant", label: "Covenant time poll", perm: "students.view_all", feature: "covenant_poll" },
   { href: "/admin/giving", label: "Giving", perm: "giving.manage" },
   { href: "/admin/registrations", label: "Registrations & payments", perm: "registrations.view" },
+  { href: "/admin/referrals", label: "Referrals", perm: "students.view_all" },
   { href: "/admin/users", label: "Students & ministers", perm: "users.view" },
   { href: "/admin/groups", label: "Groups", perm: "users.view" },
   { href: "/admin/messages", label: "Messages to students", perm: "messages.send_all" },

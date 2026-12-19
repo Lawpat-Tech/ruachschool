@@ -12,7 +12,7 @@ class RegistrationController extends Controller
 {
     public function index(Request $r)
     {
-        return Registration::with('cohort:id,name')
+        return Registration::with('cohort:id,name', 'referrer:id,name', 'sponsor:id,name')
             ->when($r->input('status'), fn ($q, $s) => $q->where('status', $s))
             ->when($r->input('mode'), fn ($q, $m) => $q->where('attendance_mode', $m))
             ->when($r->input('programme'), fn ($q, $p) => $q->where('programme', $p))

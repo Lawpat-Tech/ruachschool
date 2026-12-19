@@ -6,6 +6,7 @@ const nav = [
   { href: "/dashboard/messages", label: "Messages" },
   { href: "/dashboard/attendance", label: "My attendance", feature: "attendance_register" },
   { href: "/dashboard/giving", label: "Giving" },
+  { href: "/dashboard/referrals", label: "Invite & sponsor" },
   { href: "/dashboard/classes", label: "Classes & recordings" },
   { href: "/dashboard/devotional", label: "Daily devotional" },
   { href: "/dashboard/insights", label: "Daily insight" },

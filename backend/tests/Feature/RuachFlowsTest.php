@@ -935,4 +935,51 @@ class RuachFlowsTest extends TestCase
         $this->assertSame(0, $this->actingAs($pastor)->getJson("/api/pastor/reasons?missing=1")->json('missing'));
         $this->actingAs($pastor)->getJson("/api/pastor/students/{$s->id}")->assertOk()->assertJsonPath('marks.0.reason', 'The bus broke down at Itam junction.');
     }
+
+    public function test_referral_link_sponsor_payment_and_leaderboard(): void
+    {
+        [$pastor, $group] = $this->pastorWithGroup();
+        $referrer = $this->student(['name' => 'Ada Obi', 'group_id' => $group->id, 'cohort_id' => $group->cohort_id]);
+        $me = $this->actingAs($referrer)->getJson('/api/me/referrals')->assertOk()->json();
+        $this->assertStringStartsWith('ADA', $me['code']);
+        $this->assertSame('/register?ref='.$me['code'], $me['path']);
+        $this->getJson("/api/referrals/{$me['code']}")->assertOk()->assertJsonPath('name', 'Ada Obi');
+
+        // Without a referral link you cannot ask a referrer to pay.
+        $this->postJson('/api/registrations', $this->applicant(['email' => 'x@example.com', 'payment_method' => 'sponsor']))->assertStatus(422);
+        // Two people register with Ada's link; one asks Ada to pay.
+        $ref1 = $this->postJson('/api/registrations', $this->applicant(['email' => 'b@example.com', 'first_name' => 'Bisi', 'ref' => strtolower($me['code']), 'payment_method' => 'sponsor']))
+            ->assertCreated()->assertJsonPath('sponsor_requested', true)->assertJsonPath('referrer', 'Ada Obi')->json('reference');
+        $this->postJson('/api/registrations', $this->applicant(['email' => 'c@example.com', 'first_name' => 'Chika', 'ref' => $me['code'], 'payment_method' => 'transfer']))->assertCreated();
+        $this->assertSame(2, $referrer->notifications()->where('data->kind', 'referral')->count());
+
+        $me = $this->actingAs($referrer)->getJson('/api/me/referrals')->assertOk()->json();
+        $this->assertSame(2, $me['referred']);
+        $this->assertSame(0, $me['confirmed']);
+        $bisi = collect($me['items'])->firstWhere('email', 'b@example.com');
+        $this->assertTrue($bisi['sponsor_requested']);
+
+        // Someone else cannot pay "as referrer"; Ada pays by transfer and the office confirms.
+        $other = $this->student();
+        $this->actingAs($other)->postJson("/api/me/referrals/{$bisi['id']}/pay", ['method' => 'transfer'])->assertForbidden();
+        $pay = $this->actingAs($referrer)->postJson("/api/me/referrals/{$bisi['id']}/pay", ['method' => 'transfer'])->assertOk()->json();
+        $this->assertSame($ref1, $pay['reference']);
+        $this->post("/api/registrations/$ref1/proof", ['proof' => UploadedFile::fake()->image('r.jpg')], ['Accept' => 'application/json'])->assertOk();
+        $this->actingAs($this->superAdmin())->postJson("/api/admin/registrations/{$bisi['id']}/confirm")->assertOk();
+
+        $student = User::where('email', 'b@example.com')->first();
+        $this->assertSame($referrer->id, $student->referred_by_id);
+        $me = $this->actingAs($referrer)->getJson('/api/me/referrals')->json();
+        $this->assertSame(1, $me['confirmed']);
+        $this->assertSame(1, $me['sponsored']);
+        $this->assertSame(1, $me['rank']);
+        $this->actingAs($referrer)->postJson("/api/me/referrals/{$bisi['id']}/pay", ['method' => 'paystack'])->assertStatus(422); // already paid
+
+        $office = $this->actingAs($this->superAdmin())->getJson('/api/admin/referrals')->assertOk()->json();
+        $this->assertSame(['referred' => 2, 'confirmed' => 1, 'sponsored' => 1, 'referrers' => 1], $office['totals']);
+        $this->assertSame('Ada Obi', $office['leaderboard'][0]['name']);
+        $this->actingAs($this->superAdmin())->get('/api/admin/referrals?format=csv')->assertOk()->assertSee('Ada Obi');
+        $student->update(['group_id' => $group->id]);
+        $this->actingAs($pastor)->getJson('/api/pastor/referrals')->assertOk()->assertJsonPath('students.0.referrer', 'Ada Obi')->assertJsonPath('students.0.sponsor', 'Ada Obi');
+    }
 }

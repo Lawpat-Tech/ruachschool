@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AbsenceAlerts, AddStudentButton } from "@/components/StudentAdmin";
+import { ReferralCard } from "@/components/Referral";
 import { Empty, Spinner, StatusBadge } from "@/components/ui";
 import type { Paginated } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -31,6 +32,7 @@ export default function MyStudents() {
         </div>
       </div>
       <AbsenceAlerts link={(id) => `/pastor/students/${id}`} />
+      {!all && <ReferralCard href="/pastor/referrals" />}
       {!!groups?.length && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g) => (

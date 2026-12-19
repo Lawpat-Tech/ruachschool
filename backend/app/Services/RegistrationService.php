@@ -68,6 +68,7 @@ class RegistrationService
                 'occupation' => $reg->occupation ?? $user->occupation,
                 'church' => $reg->church ?? $user->church,
             ]);
+            if (! $user->referred_by_id && $reg->referred_by_id && $reg->referred_by_id !== $user->id) $user->referred_by_id = $reg->referred_by_id;
             $user->save();
             if (! $user->matric_no) $user->update(['matric_no' => sprintf('RS/%s/%05d', now()->format('y'), $user->id)]);
             if (! $user->hasRole('student')) $user->assignRole('student');

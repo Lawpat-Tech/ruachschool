@@ -10,6 +10,7 @@ import { Avatar } from "@/components/Avatar";
 import { EngagementCard } from "@/components/Engagement";
 import { InsightCard } from "@/components/Insight";
 import { CampCard, ReasonsCard } from "@/components/Camp";
+import { ReferralCard } from "@/components/Referral";
 import { WhatsAppButton } from "@/components/WhatsApp";
 import { Alert, Modal, Spinner } from "@/components/ui";
 import { api, fmtDate, upload } from "@/lib/api";
@@ -74,6 +75,7 @@ export default function Overview() {
           {on("covenant_poll") && <CovenantPollCard />}
           <AttendanceCard />
           <LatestMessages />
+          <ReferralCard href="/dashboard/referrals" />
           <GroupCard />
           <div id="accountability" className="scroll-mt-24"><MyAccountability ag={acc.data?.members ? acc.data : null} /></div>
           {on("birthdays") && <GroupBirthdays />}

@@ -2,20 +2,30 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, Spinner } from "@/components/ui";
 import { api, naira } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 
 type Info = { registration_fee: number; currency: string; paystack_public_key: string | null; cohort: { name: string } | null; bank: { bank_name: string; account_name: string; account_number: string } };
-type Created = { reference: string; amount: number; currency: string; email: string; paystack_public_key: string | null };
+type Created = { reference: string; amount: number; currency: string; email: string; paystack_public_key: string | null; sponsor_requested?: boolean; referrer?: string | null };
 
 declare global { interface Window { PaystackPop?: new () => { newTransaction: (o: Record<string, unknown>) => void } } }
 
 export default function Register() {
   const router = useRouter();
   const { data: info, loading } = useApi<Info>("/info");
-  const [method, setMethod] = useState<"paystack" | "transfer">("paystack");
+  const [method, setMethod] = useState<"paystack" | "transfer" | "sponsor">("paystack");
+  // Referral link: /register?ref=CODE (kept for this browser so a later visit still counts).
+  const [ref, setRef] = useState<{ code: string; name: string } | null>(null);
+  const [asked, setAsked] = useState<Created | null>(null);
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("ref") || localStorage.getItem("ruach_ref");
+    if (!code) return;
+    api<{ name: string; code: string }>(`/referrals/${encodeURIComponent(code)}`)
+      .then((r) => { setRef(r); localStorage.setItem("ruach_ref", r.code); })
+      .catch(() => localStorage.removeItem("ruach_ref"));
+  }, []);
   const [returning, setReturning] = useState(false);
   const thisYear = new Date().getFullYear();
   const [busy, setBusy] = useState(false);
@@ -26,7 +36,9 @@ export default function Register() {
     setError(null); setBusy(true);
     const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     try {
-      const reg = await api<Created>("/registrations", { method: "POST", json: { ...form, payment_method: method, agree: form.agree === "on", is_returning: returning, first_attended_year: returning ? Number(form.first_attended_year) : null } });
+      const reg = await api<Created>("/registrations", { method: "POST", json: { ...form, ref: ref?.code, payment_method: method, agree: form.agree === "on", is_returning: returning, first_attended_year: returning ? Number(form.first_attended_year) : null } });
+      if (ref) localStorage.removeItem("ruach_ref");
+      if (method === "sponsor") { setAsked(reg); setBusy(false); window.scrollTo(0, 0); return; }
       if (method === "transfer") return router.push(`/register/${reg.reference}`);
       if (!reg.paystack_public_key || !window.PaystackPop) {
         setError("Online payment is not available right now. Please choose bank transfer."); setBusy(false); return;
@@ -44,6 +56,17 @@ export default function Register() {
 
   if (loading) return <div className="mx-auto max-w-3xl px-5"><Spinner /></div>;
 
+  if (asked) return (
+    <div className="mx-auto max-w-2xl px-5 py-14">
+      <h1 className="text-5xl font-bold uppercase text-wine">Application received</h1>
+      <div className="card mt-6 space-y-3">
+        <p>Thank you! We have told <strong>{asked.referrer}</strong> that you would like them to help pay your registration token of <strong>{naira(asked.amount, asked.currency)}</strong>.</p>
+        <p className="text-sm text-muted">As soon as it is paid, you will receive your matric number and sign-in details by email. Your application number is <strong className="font-mono">{asked.reference}</strong>.</p>
+        <p className="text-sm">Able to pay yourself after all? <Link href={`/register/${asked.reference}`} className="font-semibold text-wine underline">Pay now</Link></p>
+      </div>
+    </div>
+  );
+
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
       <Script src="https://js.paystack.co/v2/inline.js" strategy="afterInteractive" />
@@ -52,6 +75,8 @@ export default function Register() {
         {info?.cohort ? <>Registering for <strong>{info.cohort.name}</strong>. </> : null}
         Registration token: <strong>{info ? naira(info.registration_fee, info.currency) : "₦10,000"}</strong> — covers files, ID card, printing of forms and other administrative needs.
       </p>
+
+      {ref && <div className="mt-6 rounded-2xl bg-purple-light/60 p-4 text-sm">🤝 You were invited by <strong>{ref.name}</strong>.</div>}
 
       <Link href="/register/junior" className="mt-6 flex items-center gap-4 rounded-2xl border border-flame/30 bg-orange-50 p-4 transition hover:border-flame">
         <span className="text-3xl">🧒</span>
@@ -123,6 +148,8 @@ export default function Register() {
               <span className="font-semibold">Pay online</span><span className="block text-sm text-muted">Card, bank or USSD via Paystack</span></button>
             <button type="button" onClick={() => setMethod("transfer")} className={`rounded-xl border p-4 text-left ${method === "transfer" ? "border-wine bg-wine/5" : "border-ink/15"}`}>
               <span className="font-semibold">Bank transfer</span><span className="block text-sm text-muted">Pay offline and upload your proof</span></button>
+            {ref && <button type="button" onClick={() => setMethod("sponsor")} className={`rounded-xl border p-4 text-left sm:col-span-2 ${method === "sponsor" ? "border-wine bg-wine/5" : "border-ink/15"}`}>
+              <span className="font-semibold">Ask {ref.name.split(" ")[0]} to help me pay</span><span className="block text-sm text-muted">If you cannot pay now, {ref.name} (who invited you) is told and can pay for you.</span></button>}
           </div>
           {method === "transfer" && info && (
             <div className="mt-4 rounded-xl bg-sand p-4 text-sm">
@@ -139,7 +166,7 @@ export default function Register() {
 
         {error && <Alert>{error}</Alert>}
         <button className="btn-primary w-full py-3 text-base" disabled={busy}>
-          {busy ? "Please wait…" : method === "paystack" ? `Submit and pay ${info ? naira(info.registration_fee, info.currency) : ""}` : "Submit application"}
+          {busy ? "Please wait…" : method === "sponsor" ? `Submit and ask ${ref?.name.split(" ")[0] ?? ""} to pay` : method === "paystack" ? `Submit and pay ${info ? naira(info.registration_fee, info.currency) : ""}` : "Submit application"}
         </button>
       </form>
     </div>

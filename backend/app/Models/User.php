@@ -17,6 +17,7 @@ class User extends Authenticatable
         'status', 'matric_no', 'level', 'pastor_id', 'cohort_id', 'camp_id', 'avatar_path', 'last_login_at',
         'group_id', 'is_returning', 'first_attended_year', 'graduated_year', 'bio', 'accountability_group_id', 'occupation', 'church', 'whatsapp',
         'managed_by_pastor', 'withdrawn_at', 'withdrawn_reason', 'withdrawn_from_group_id', 'absence_alerted_at',
+        'referral_code', 'referred_by_id',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -70,6 +71,19 @@ class User extends Authenticatable
     public function attendances() { return $this->hasMany(Attendance::class); }
     public function devotionalEntries() { return $this->hasMany(DevotionalEntry::class); }
     public function insights() { return $this->hasMany(DailyInsight::class); }
+    public function referrer() { return $this->belongsTo(User::class, 'referred_by_id'); }
+    public function referrals() { return $this->hasMany(User::class, 'referred_by_id'); }
+
+    /** This person's referral code, made the first time it is needed (e.g. "ADA7K2"). */
+    public function referralCode(): string
+    {
+        if ($this->referral_code) return $this->referral_code;
+        $base = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', explode(' ', trim($this->name))[0] ?? '') ?: 'RUACH', 0, 4));
+        $abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L mix-ups
+        do { $code = $base.$abc[random_int(0, 30)].$abc[random_int(0, 30)].$abc[random_int(0, 30)]; } while (self::where('referral_code', $code)->exists());
+        $this->forceFill(['referral_code' => $code])->save();
+        return $code;
+    }
     public function attendanceMarks() { return $this->hasMany(AttendanceMark::class); }
     public function testimonies() { return $this->hasMany(Testimony::class); }
     public function communities() { return $this->belongsToMany(Community::class, 'community_members')->withTimestamps(); }
