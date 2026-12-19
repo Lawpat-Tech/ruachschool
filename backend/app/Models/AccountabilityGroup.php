@@ -10,7 +10,7 @@ class AccountabilityGroup extends Model
     public const ROTATION_DAYS = 28;
 
     protected $guarded = ['id'];
-    protected $casts = ['leader_since' => 'date'];
+    protected $casts = ['leader_since' => 'date:Y-m-d'];
     protected $appends = ['name', 'next_rotation'];
 
     public function group() { return $this->belongsTo(StudentGroup::class, 'student_group_id'); }

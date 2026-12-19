@@ -56,6 +56,6 @@ export const naira = (kobo: number, currency = "NGN") =>
   new Intl.NumberFormat("en-NG", { style: "currency", currency, maximumFractionDigits: 0 }).format(kobo / 100);
 
 export const fmtDate = (d: string) =>
-  new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T12:00:00` : d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
 export type Paginated<T> = { data: T[]; current_page: number; last_page: number; total: number };

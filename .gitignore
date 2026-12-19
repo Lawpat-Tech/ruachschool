@@ -17,3 +17,9 @@ backend/.phpunit.result.cache
 # Assistant instructions that came with the Laravel template
 backend/CLAUDE.md
 backend/AGENTS.md
+
+# Unveiling video media (large, kept locally)
+docs/video/*.mp4
+docs/video/clips/
+docs/voiceover/*.mp3
+docs/voiceover/.last_task

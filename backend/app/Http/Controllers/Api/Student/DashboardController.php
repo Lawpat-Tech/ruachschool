@@ -20,7 +20,14 @@ class DashboardController extends Controller
             'next_class' => $this->sessions($u)->whereDate('held_on', '>=', today())->orderBy('held_on')->first(),
             'today_devotional' => $today?->only(['id', 'title', 'scripture', 'date']),
             'devotional_done_today' => $today ? DevotionalEntry::where('devotional_id', $today->id)->where('user_id', $u->id)->exists() : false,
-            'classes_attended' => Attendance::where('user_id', $u->id)->count(),
+            // Saturdays marked present or late on the register, plus online classes joined on other days
+            'classes_attended' => (function () use ($u) {
+                $days = \App\Models\AttendanceMark::where('user_id', $u->id)->whereIn('status', ['present', 'late'])
+                    ->pluck('date')->map(fn ($d) => substr((string) $d, 0, 10));
+                $online = Attendance::where('user_id', $u->id)->with('classSession:id,held_on')->get()
+                    ->map(fn ($a) => $a->classSession ? substr((string) $a->classSession->held_on, 0, 10) : null)->filter();
+                return $days->merge($online)->unique()->count();
+            })(),
             'devotionals_completed' => DevotionalEntry::where('user_id', $u->id)->count(),
             'insights_submitted' => \App\Models\DailyInsight::where('user_id', $u->id)->count(),
             'insight_done_today' => \App\Models\DailyInsight::where('user_id', $u->id)->whereDate('date', today())->exists(),

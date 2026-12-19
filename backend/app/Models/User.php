@@ -27,7 +27,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
-            'date_of_birth' => 'date',
+            'date_of_birth' => 'date:Y-m-d',
             'password' => 'hashed',
             'level' => 'integer',
             'is_returning' => 'boolean',

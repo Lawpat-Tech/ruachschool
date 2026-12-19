@@ -1,0 +1,63 @@
+module.exports = A => [
+ { n: 1, setup: async () => { await A.login(null); await A.goto('/'); }, beats: [
+   [0, ['wait', 2500], ['slowScroll', 250, 5000]],
+   [1, ['slowScroll', 700, 12000]],
+   [2, ['slowScroll', 700, 11000]],
+   [3, ['top'], ['hover', 'Apply now'], ['wait', 1500]] ] },
+ { n: 2, setup: async () => { await A.login(null); await A.goto('/register?ref=CHIN5WU'); }, beats: [
+   [0, ['wait', 1200], ['hover', 'invited by'], ['wait', 800], ['typeSel', 'input[name=first_name]', 'Grace'], ['typeSel', 'input[name=last_name]', 'Akpan'], ['typeSel', 'input[name=email]', 'grace.akpan@example.com'], ['typeSel', 'input[name=phone]', '+2348023456789']],
+   [1, ['scrollTo', 'Pay online'], ['hover', 'Pay online'], ['wait', 2500], ['hover', 'Bank transfer']],
+   [2, ['top'], ['hover', 'invited by'], ['wait', 1500]],
+   [3, ['scrollTo', 'help me pay'], ['click', 'help me pay']],
+   [4, ['slowScroll', 300, 3000]] ] },
+ { n: 3, setup: async () => { await A.login('student'); await A.goto('/dashboard'); }, beats: [
+   [0, ['wait', 1500], ['hover', 'CHINEDU OKAFOR', 'h1,h2']],
+   [1, ['hover', 'RS/26/'], ['wait', 1000], ['hover', 'YOUR GROUP']],
+   [2, ['click', "Open today's devotional"], ['wait', 1500], ['slowScroll', 300, 2500]],
+   [3, ['scrollTo', 'My daily insight'], ['typeSel', 'textarea', 'Today I understood that God does His work by His Spirit, not by my might or power. When I wait on Him in my covenant time, He renews my strength and gives me grace for every task. I will trust Him this week.'], ['click', 'Mark as read and submit', 'button'], ['wait', 1500]],
+   [4, ['nav', '/dashboard'], ['scrollTo', 'I observed my Covenant time'], ['hover', 'I observed my Covenant time', 'button']],
+   [5, ['nav', '/dashboard/attendance'], ['wait', 1500], ['scrollTo', 'Reasons for lateness'], ['typeSel', 'textarea', 'My bus broke down at Itam junction, so I arrived late.'], ['click', 'Send reason', 'button']],
+   [6, ['nav', '/dashboard'], ['scrollTo', 'KRATOS CAMP'], ['hover', "Yes, I'm coming", 'button'], ['wait', 1500], ['hover', "I can't come", 'button']],
+   [7, ['scrollTo', 'MY ENGAGEMENT', 'start'], ['wait', 4000], ['slowScroll', 200, 3000]],
+   [8, ['scrollTo', 'WhatsApp', 'center', 'a,button'], ['hover', 'WhatsApp', 'a,button']],
+   [9, ['scrollTo', 'ACCOUNTABILITY', 'start'], ['slowScroll', 250, 4000]],
+   [10, ['top'], ['hover', 'Classes & recordings', 'a'], ['wait', 1300], ['hover', 'Audio messages', 'a'], ['wait', 1300], ['hover', 'Quizzes', 'a'], ['wait', 1300], ['hover', 'My testimonies', 'a'], ['wait', 1300], ['hover', 'Giving', 'a'], ['wait', 1300], ['hover', 'Community', 'a']] ] },
+ { n: 4, setup: async () => { await A.login('student'); await A.goto('/dashboard/referrals'); }, beats: [
+   [0, ['wait', 1200], ['hover', 'ruachschool.org/register'], ['wait', 1200], ['click', 'Copy link', 'button'], ['hover', 'Share on WhatsApp']],
+   [1, ['scrollTo', 'registered through you'], ['hover', 'registered through you'], ['wait', 1500], ['hover', 'invited in all'], ['wait', 1500], ['hover', 'you paid for']],
+   [2, ['scrollTo', 'People you referred', 'start'], ['click', 'Pay for them', 'button'], ['wait', 2500], ['hover', 'Pay online'], ['wait', 2500], ['key', 'Escape'], ['click', '×', 'button']],
+   [3, ['scrollTo', 'Top referrers', 'start'], ['slowScroll', 200, 3000]] ] },
+ { n: 5, setup: async () => { await A.login('pastor'); await A.goto('/pastor'); }, beats: [
+   [0, ['wait', 1500], ['hover', 'MY STUDENTS']],
+   [1, ['click', '+ Add student', 'button'], ['wait', 900], ['click', 'No smartphone', 'label,input,span'], ['wait', 1500]],
+   [2, ['key', 'Escape'], ['goto', '/pastor/students/26'], ['scrollTo', 'Daily insights', 'start'], ['hover', 'Save insight', 'button'], ['wait', 1500], ['scrollTo', 'Covenant time', 'start', 'h2,h3'], ['click', '✓ Observed', 'button'], ['wait', 900], ['scrollTo', 'Quiz scores', 'start', 'h2,h3']],
+   [3, ['wait', 500]] ] },
+ { n: 6, setup: async () => { await A.login('pastor'); await A.goto('/pastor'); }, beats: [
+   [0, ['wait', 1500], ['hover', 'GROUP PASTOR']],
+   [1, ['scrollTo', 'MY STUDENTS', 'start'], ['slowScroll', 400, 5000]],
+   [2, ['scrollTo', 'missed 4 or more', 'start'], ['hover', 'missed 4 or more'], ['wait', 2500], ['slowScroll', 150, 2000]],
+   [3, ['nav', '/pastor/register'], ['wait', 1200], ['scrollTo', '✓ On time', 'center', 'button'], ['click', '✓ On time', 'button'], ['wait', 1500], ['click', '⏰ Late', 'button'], ['wait', 2000], ['hover', 'Mark the', 'button']],
+   [4, ['nav', '/pastor/camps'], ['wait', 1200], ['click', 'Thu 17 · Evening', 'button'], ['wait', 1200], ['click', 'Fri 18 · Morning', 'button'], ['wait', 1500], ['slowScroll', 400, 4000]],
+   [5, ['nav', '/pastor/reasons'], ['wait', 1500], ['hover', 'Ask everyone', 'button'], ['wait', 1500], ['click', 'Ask for reason', 'button'], ['wait', 1500], ['slowScroll', 300, 3000]],
+   [6, ['goto', '/pastor/students/4'], ['wait', 1500], ['scrollTo', 'Engagement', 'start', 'h2,h3'], ['wait', 2000], ['scrollTo', 'Accountability group', 'start', 'h2,h3'], ['hover', 'Make leader', 'button'], ['wait', 2500], ['top'], ['hover', 'Withdraw student', 'button']],
+   [7, ['nav', '/pastor/engagement'], ['wait', 1500], ['slowScroll', 300, 4000]],
+   [8, ['nav', '/pastor/referrals'], ['wait', 1500], ['slowScroll', 400, 4000]] ] },
+ { n: 7, setup: async () => { await A.login('admin'); await A.goto('/admin'); }, beats: [
+   [0, ['wait', 1500], ['slowScroll', 200, 3000]],
+   [1, ['nav', '/admin/registrations'], ['wait', 1500], ['hover', 'Referred by'], ['wait', 2500], ['hover', 'Confirm', 'button'], ['wait', 2000], ['slowScroll', 300, 3000]],
+   [2, ['nav', '/admin/users'], ['wait', 1500], ['slowScroll', 400, 4000]],
+   [3, ['nav', '/admin/devotionals'], ['wait', 2500], ['nav', '/admin/classes'], ['wait', 2500]],
+   [4, ['nav', '/admin/messages'], ['wait', 1000], ['hover', 'SEND ANNOUNCEMENT', 'button']],
+   [5, ['nav', '/admin/analytics'], ['wait', 1000], ['slowScroll', 600, 5000]],
+   [6, ['nav', '/admin/engagement'], ['wait', 1500], ['hover', 'Download certification', 'button,a'], ['wait', 2000], ['slowScroll', 300, 3000]],
+   [7, ['nav', '/admin/referrals'], ['wait', 800]],
+   [8, ['login', 'super'], ['goto', '/admin/settings'], ['wait', 1000], ['slowScroll', 500, 6000]] ] },
+ { n: 8, setup: async () => { await A.login('vc'); await A.goto('/admin'); }, beats: [
+   [0, ['wait', 1500], ['nav', '/admin/analytics'], ['slowScroll', 500, 3500], ['nav', '/admin/engagement']],
+   [1, ['login', 'super'], ['goto', '/admin/roles'], ['wait', 1500], ['slowScroll', 300, 2500], ['goto', '/admin/updates'], ['hover', 'Upload update', 'button']],
+   [2, ['login', 'student'], ['goto', '/dashboard'], ['wait', 2000], ['login', 'pastor'], ['goto', '/pastor']] ] },
+ { n: 9, setup: async () => { await A.login('student'); await A.goto('/dashboard'); await A.scrollTo('I observed my Covenant time'); }, beats: [
+   [0, ['hover', 'I observed my Covenant time', 'button'], ['login', 'pastor'], ['goto', '/pastor/camps'], ['wait', 1200], ['login', 'admin'], ['goto', '/admin/engagement'], ['wait', 1000], ['goto', '/admin/referrals']],
+   [1, ['login', null], ['goto', '/'], ['wait', 4000]],
+   [2, ['slowScroll', 9000, 15000]] ] },
+];
