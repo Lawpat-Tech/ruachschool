@@ -13,8 +13,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE="$ROOT/.tools/release-build"
 cd "$ROOT"
 [ -f .tools/env.sh ] && source .tools/env.sh
+if command -v composer >/dev/null 2>&1; then COMPOSER=(composer); else COMPOSER=(php "$ROOT/.tools/composer.phar"); fi
 
-if [ -n "$(git status --porcelain)" ]; then
+if [ -n "$(git status --porcelain -- . ':!DEPLOY.md' ':!scripts')" ] && [ "${ALLOW_DIRTY:-}" != 1 ]; then
   echo "Commit your changes first: the release is built from the last commit." >&2; exit 1
 fi
 SHA="$(git rev-parse --short HEAD)"
@@ -43,7 +44,7 @@ echo "$RELEASE" > "$STAGE/backend/RELEASE"
 
 echo "› Libraries (no dev tools)"
 cp -R backend/vendor "$STAGE/backend/vendor"
-(cd "$STAGE/backend" && composer install --no-dev --optimize-autoloader --no-interaction --no-scripts -q && composer dump-autoload --no-dev -o -q --no-scripts)
+(cd "$STAGE/backend" && "${COMPOSER[@]}" install --no-dev --optimize-autoloader --no-interaction --no-scripts -q && "${COMPOSER[@]}" dump-autoload --no-dev -o -q --no-scripts)
 find "$STAGE/backend/vendor" -name .git -type d -prune -exec rm -rf {} +
 
 echo "› Website files"

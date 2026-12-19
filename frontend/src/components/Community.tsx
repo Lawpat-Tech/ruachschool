@@ -229,17 +229,16 @@ function Feed({ id, draft, clearDraft }: { id: string; draft: { body: string; ca
     }).catch(() => {});
   }, []);
 
-  // Live updates: new posts every 8s, like/comment counts every 15s.
+  // Live updates without a live connection (works on shared hosting): new posts every 5s, likes/comments every 12s.
   useEffect(() => {
     const t1 = setInterval(async () => {
       if (document.hidden) return;
-      const maxId = Math.max(0, ...postsRef.current.map((p) => p.id));
-      if (!maxId) return;
+      const maxId = Math.max(0, ...postsRef.current.map((p) => p.id)); // 0 = empty feed: pick up the first post too
       try {
         const r = await api<{ data: Post[] }>(`/communities/${id}/posts?after=${maxId}${category ? `&category=${category}` : ""}`);
         if (r.data.length) setIncoming((prev) => [...r.data.filter((n) => !prev.some((x) => x.id === n.id)), ...prev]);
       } catch {}
-    }, 8000);
+    }, 5000);
     const t2 = setInterval(async () => {
       if (document.hidden || !postsRef.current.length) return;
       try {
@@ -252,7 +251,7 @@ function Feed({ id, draft, clearDraft }: { id: string; draft: { body: string; ca
           setPosts((prev) => prev.map((x) => (x.id === p.id ? { ...x, comments: fresh.comments, comments_count: fresh.comments_count } : x)));
         }
       } catch {}
-    }, 15000);
+    }, 12000);
     return () => { clearInterval(t1); clearInterval(t2); };
   }, [id, category]);
 

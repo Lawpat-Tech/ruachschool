@@ -1,5 +1,8 @@
 # Installing Ruach School on a live server
 
+On shared hosting such as Hostinger Business, use the first section below: it is the whole process.
+The rest of this guide is for a VPS you manage yourself.
+
 The site has two parts that run side by side:
 
 | Part | Folder | What it is | Example address |
@@ -7,57 +10,32 @@ The site has two parts that run side by side:
 | **API** | `backend/` | Laravel (PHP) — accounts, payments, messages, data | `https://api.ruachschool.org` |
 | **Website** | `frontend/` | Next.js (Node) — every page people see | `https://ruachschool.org` |
 
-## Hostinger Business or Cloud hosting (from GitHub)
+## Easiest: Hostinger (or any PHP hosting) — one domain, set up on first visit
 
-Two sites in hPanel, both fed from the same GitHub repository:
+No subdomain, no Node.js app, no SSH. GitHub's **`release`** branch is a ready-to-run copy of the whole site
+(website pages and libraries included), built by `scripts/build-release.sh`.
 
-| Site | hPanel type | Address |
-|---|---|---|
-| Website | **Node.js web app** | `yourdomain.com` |
-| API | ordinary website + **GIT** deploy | `api.yourdomain.com` |
+1. **hPanel → Websites**: if the domain already has an old deploy (e.g. one showing 403), open
+   **File Manager** and empty `public_html` (Git needs an empty folder).
+2. **Advanced → PHP Configuration**: choose **PHP 8.3** or newer. Raise `upload_max_filesize` and
+   `post_max_size` (e.g. 512M) for audio and video.
+3. **Databases → MySQL Databases**: create a database and user. Copy the full names (`u123456789_…`) and password.
+4. **Advanced → GIT**: repository `https://github.com/Lawpat-Tech/ruachschool.git`, branch **`release`**,
+   install path empty (= `public_html`). Click **Create**, then **Deploy**.
+5. Open your domain. The **setup page** appears: it checks the server, then asks for the database,
+   the first Super Admin, and the email account for login codes. Click **Install**. Done.
+6. **Advanced → Cron Jobs** (needed for good timing): add a **Custom** job that runs **every minute**, with the
+   command shown at the end of setup (`cd …/backend && php artisan schedule:run …`). It opens the Covenant time
+   poll at 6 AM, posts Saturday birthdays and sends scheduled messages exactly on time. Until it exists, those
+   jobs still run, but only when someone visits the site.
 
-### A. The API (`api.yourdomain.com`)
+The **community** needs nothing extra: it checks for new posts every 5 seconds and new comments and likes every
+12 seconds, without a permanent live connection, so it works on shared hosting.
 
-1. hPanel → create the subdomain **api** (or add `api.yourdomain.com` as a website). Set **PHP 8.3** or newer
-   (Advanced → PHP Configuration) and raise `upload_max_filesize` / `post_max_size` there.
-2. Its **Advanced → GIT**: repository `https://github.com/Lawpat-Tech/ruachschool.git`, branch `main`,
-   install into the subdomain's folder (it must be empty). Deploy. The `.htaccess` at the top of the repository
-   sends every request to `backend/public`, so nothing else is reachable from the web.
-3. **Databases → MySQL**: create a database and user (Hostinger adds a `u123456789_` prefix: copy the full names).
-4. **Advanced → SSH Access**: enable it, connect, and run (use your real folder path):
+**Updating:** after new changes are released (`scripts/build-release.sh --push`), click **Deploy** in hPanel.
+The database is updated automatically on the next visit. Your `.env`, database and uploads are never touched.
 
-   ```bash
-   cd ~/domains/yourdomain.com/public_html/api/backend    # the folder GIT deployed into, then /backend
-   cp .env.production.example .env && nano .env            # APP_URL, FRONTEND_URL, CORS, DB_*, MAIL_*, SUPER_ADMIN_*
-   composer install --no-dev --optimize-autoloader
-   php artisan key:generate --force
-   php artisan migrate --force && php artisan db:seed --force
-   php artisan storage:link
-   php artisan config:cache && php artisan route:cache
-   ```
-
-   Check: `https://api.yourdomain.com/up` should show a green "Application up" page.
-5. **Advanced → Cron Jobs**: add a custom job that runs **every minute**:
-
-   ```
-   cd ~/domains/yourdomain.com/public_html/api/backend && php artisan schedule:run >> /dev/null 2>&1
-   ```
-
-### B. The website (`yourdomain.com`)
-
-1. If `yourdomain.com` already exists as an ordinary website in hPanel (e.g. from an earlier GIT deploy that
-   shows 403), delete that website first: the Node.js app needs the domain free.
-2. **Websites → Add website → Node.js web app → Import Git repository**, connect GitHub, choose
-   `Lawpat-Tech/ruachschool`, branch `main`.
-3. Build settings: **Root directory `frontend`**, Node **22.x**, build command `npm run build`, start command
-   `npm start` (Next.js is usually detected automatically).
-4. **Environment variables**: `NEXT_PUBLIC_API_URL` = `https://api.yourdomain.com/api`. It is baked in when the
-   site builds, so if you change it, redeploy.
-5. Deploy. Every push to `main` redeploys the website automatically. The API does not: after a push, click
-   **Deploy** in the API's GIT page, then over SSH run `composer install --no-dev -o && php artisan migrate --force
-   && php artisan config:cache && php artisan route:cache` in `backend`.
-
-Then follow step 7 below (first sign-in and settings).
+Do the setup right after deploying: until it is finished, whoever opens the site first sees the setup page.
 
 ## What the server needs
 
