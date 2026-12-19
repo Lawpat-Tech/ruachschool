@@ -1,0 +1,19 @@
+# Local tools and system files
+.tools/
+.DS_Store
+*.zip
+
+# Secrets: never commit real settings files (the *.example templates are committed)
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Local data, logs and uploads
+backend/database/*.sqlite*
+backend/storage/framework/testing/
+backend/.phpunit.result.cache
+
+# Assistant instructions that came with the Laravel template
+backend/CLAUDE.md
+backend/AGENTS.md
