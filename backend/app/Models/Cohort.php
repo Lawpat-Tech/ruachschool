@@ -8,7 +8,7 @@ class Cohort extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = ['starts_on' => 'date', 'ends_on' => 'date', 'is_active' => 'bool', 'registration_open' => 'bool'];
+    protected $casts = ['starts_on' => 'date:Y-m-d', 'ends_on' => 'date:Y-m-d', 'is_active' => 'bool', 'registration_open' => 'bool'];
 
     public static function current(): ?self
     {

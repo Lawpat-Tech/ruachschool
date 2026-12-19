@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ClassSession extends Model
 {
     protected $guarded = ['id'];
-    protected $casts = ['held_on' => 'date', 'is_published' => 'bool'];
+    protected $casts = ['held_on' => 'date:Y-m-d', 'is_published' => 'bool'];
     protected $hidden = ['live_url'];
 
     public function camp() { return $this->belongsTo(Camp::class); }

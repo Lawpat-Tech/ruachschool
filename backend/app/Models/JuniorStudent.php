@@ -13,7 +13,7 @@ class JuniorStudent extends Model
     public const AGE_GROUPS = ['9-12', '13-16', '17-20'];
 
     protected $guarded = ['id'];
-    protected $casts = ['date_of_birth' => 'date'];
+    protected $casts = ['date_of_birth' => 'date:Y-m-d'];
     protected $appends = ['name', 'age'];
 
     public function minister() { return $this->belongsTo(User::class, 'minister_id'); }

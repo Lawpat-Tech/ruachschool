@@ -18,7 +18,7 @@ class Message extends Model
 
     protected function casts(): array
     {
-        return ['channels' => 'array', 'delivery' => 'array', 'prayer_date' => 'date', 'scheduled_for' => 'datetime', 'sent_at' => 'datetime'];
+        return ['channels' => 'array', 'delivery' => 'array', 'prayer_date' => 'date:Y-m-d', 'scheduled_for' => 'datetime', 'sent_at' => 'datetime'];
     }
 
     public function sender() { return $this->belongsTo(User::class, 'sender_id'); }

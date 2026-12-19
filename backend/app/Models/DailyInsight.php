@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class DailyInsight extends Model
 {
     protected $guarded = ['id'];
-    protected $casts = ['date' => 'date'];
+    protected $casts = ['date' => 'date:Y-m-d'];
     protected $appends = ['has_photo'];
     protected $hidden = ['photo_path'];
 
