@@ -23,3 +23,10 @@ docs/video/*.mp4
 docs/video/clips/
 docs/voiceover/*.mp3
 docs/voiceover/.last_task
+docs/pastor-training/*.mp4
+docs/pastor-training/*.mp3
+docs/pastor-training/clips/
+docs/student-training/*.mp4
+docs/student-training/*.mp3
+docs/student-training/clips/
+docs/app/*.apk
