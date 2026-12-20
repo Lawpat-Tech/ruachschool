@@ -77,11 +77,11 @@ export function AttendancePage() {
     <div className="space-y-5">
       <div><h1 className="text-4xl font-bold uppercase text-wine">My attendance</h1>
         <p className="text-muted">Classes hold every Saturday. Arrive by {data.starts_at}; arriving after {data.late_after} is recorded as late. Late still counts as attended.</p></div>
-      <div className="grid gap-4 sm:grid-cols-4">
-        <div className="card"><p className="text-xs font-semibold uppercase tracking-widest text-muted">Attendance</p><p className="font-display text-4xl font-bold text-wine">{s.attendance_rate ?? "—"}%</p></div>
-        <div className="card"><p className="text-xs font-semibold uppercase tracking-widest text-muted">{ST.present.icon} On time</p><p className="font-display text-4xl font-bold">{s.present}</p></div>
-        <div className="card"><p className="text-xs font-semibold uppercase tracking-widest text-muted">{ST.late.icon} Late</p><p className="font-display text-4xl font-bold">{s.late}</p></div>
-        <div className="card"><p className="text-xs font-semibold uppercase tracking-widest text-muted">{ST.absent.icon} Absent</p><p className="font-display text-4xl font-bold">{s.absent}</p></div>
+      <div className="grid grid-cols-4 gap-2 md:gap-4">
+        <div className="card max-md:!px-2.5 max-md:!py-3"><p className="text-[11px] font-semibold text-muted md:text-xs md:uppercase md:tracking-widest">Attended</p><p className="font-display text-2xl font-bold md:text-4xl text-wine">{s.attendance_rate ?? "—"}%</p></div>
+        <div className="card max-md:!px-2.5 max-md:!py-3"><p className="text-[11px] font-semibold text-muted md:text-xs md:uppercase md:tracking-widest">{ST.present.icon} On time</p><p className="font-display text-2xl font-bold md:text-4xl">{s.present}</p></div>
+        <div className="card max-md:!px-2.5 max-md:!py-3"><p className="text-[11px] font-semibold text-muted md:text-xs md:uppercase md:tracking-widest">{ST.late.icon} Late</p><p className="font-display text-2xl font-bold md:text-4xl">{s.late}</p></div>
+        <div className="card max-md:!px-2.5 max-md:!py-3"><p className="text-[11px] font-semibold text-muted md:text-xs md:uppercase md:tracking-widest">{ST.absent.icon} Absent</p><p className="font-display text-2xl font-bold md:text-4xl">{s.absent}</p></div>
       </div>
       {!data.marks.length ? <Alert kind="info">No register entries yet.</Alert> : (
         <ul className="card divide-y divide-ink/5 p-0">{data.marks.map((m) => (
@@ -89,7 +89,7 @@ export function AttendancePage() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold" style={{ background: ST[m.status].color, color: m.status === "late" || m.status === "excused" ? "#0b0b0b" : "#fff" }}>{ST[m.status].icon}</span>
             <div className="flex-1"><p className="font-semibold">{new Date(m.date + "T00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
               <p className="text-xs text-muted">{ST[m.status].label}{m.arrived_at ? ` · arrived ${m.arrived_at}` : ""}{m.note ? ` · ${m.note}` : ""}</p>
-              {m.status === "late" && <p className="text-xs">{m.reason ? <>Your reason: “{m.reason}”</> : <Link href="/dashboard#reasons" className="font-semibold text-wine underline">Give your reason for being late</Link>}</p>}</div></li>))}</ul>
+              {m.status === "late" && <p className="text-xs">{m.reason ? <>Your reason: “{m.reason}”</> : <Link href="#my-reasons" className="font-semibold text-wine underline">Give your reason for being late</Link>}</p>}</div></li>))}</ul>
       )}
       <MyReasons />
       {data.enabled.collectibles && <div className="card"><h2 className="font-display text-xl font-bold uppercase text-wine">Collectibles</h2>

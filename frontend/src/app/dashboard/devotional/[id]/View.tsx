@@ -9,7 +9,7 @@ import { countWords, type InsightRecord } from "@/components/Insight";
 
 type D = { id: number; date: string; title: string; scripture: string; body: string; prayer?: string; confession?: string; entry: { journal?: string; completed_at: string } | null };
 
-function Devotional({ id }: { id: string }) {
+export function Devotional({ id }: { id: string }) {
   const { data, loading, reload } = useApi<D>(`/student/devotionals/${id}`);
   const [journal, setJournal] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);

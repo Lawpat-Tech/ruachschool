@@ -52,7 +52,7 @@ function Student({ id }: { id: string }) {
       <div className="card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-bold uppercase text-wine">{data.name}</h1>
+            <h1 data-keep className="text-4xl font-bold uppercase text-wine max-md:text-3xl">{data.name}</h1>
             <p className="text-muted">{data.matric_no}{data.group ? ` · ${data.group.name}` : ""} · {data.attendance_mode}{data.city ? ` · ${data.city}` : ""}</p>
             <p className="mt-1 text-sm">{data.phone ?? "No phone"}{data.email ? ` · ${data.email}` : " · no email"}</p>
             <div className="mt-3 flex flex-wrap gap-2">

@@ -6,13 +6,19 @@ import { ReferralCard } from "@/components/Referral";
 import { Empty, Spinner, StatusBadge } from "@/components/ui";
 import type { Paginated } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { useMobile } from "@/lib/useMobile";
+import { PastorHome } from "@/components/mobile/PastorHome";
 import { useApi } from "@/lib/hooks";
 
 type S = { id: number; name: string; email: string; phone?: string; country?: string; matric_no?: string; level: number; status: string; attendance_mode: string;
   camp?: { name: string }; cohort?: { name: string }; pastor?: { name: string }; group?: { name: string } | null; attendances_count: number; devotional_entries_count: number;
   insights_count: number; meetings_attended: number; managed_by_pastor: boolean; withdrawn_at?: string | null };
 
-export default function MyStudents() {
+export default function Page() {
+  return useMobile() ? <PastorHome /> : <MyStudents />;
+}
+
+function MyStudents() {
   const { can } = useAuth();
   const [q, setQ] = useState(""); const [all, setAll] = useState(false); const [page, setPage] = useState(1);
   const [group, setGroup] = useState("");

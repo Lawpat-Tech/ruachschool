@@ -85,7 +85,7 @@ export function MyReasons() {
   if (!data) return null;
   if (!data.missing.length && !data.given.length) return null;
   return (
-    <div className="card">
+    <div id="my-reasons" className="card scroll-mt-24">
       <h2 className="text-2xl font-semibold">Reasons for lateness and camp absence</h2>
       <ul className="mt-3 divide-y divide-black/5">
         {[...data.missing, ...data.given].map((i) => {
@@ -280,7 +280,7 @@ export function ReasonsBoard({ studentLink = (id: number) => `/pastor/students/$
         <div><label className="label" htmlFor="rb-show">Show</label>
           <select id="rb-show" className="input" value={missing ? "missing" : "all"} onChange={(e) => setMissing(e.target.value === "missing")}>
             <option value="missing">Reason not given yet</option><option value="all">All lateness and camp absences</option></select></div>
-        {!!data?.missing && <button className="btn-primary" onClick={async () => {
+        {!!data?.missing && <button className="btn-primary max-md:w-full" onClick={async () => {
           const r = await api<{ sent: number }>("/pastor/reasons/request", { method: "POST", json: { all: true } });
           setMsg(r.sent ? `Asked ${r.sent} time${r.sent === 1 ? "" : "s"}. Students get a notification.` : "Everyone has been asked in the last 12 hours."); reload();
         }}>🔔 Ask everyone for missing reasons ({data.missing})</button>}
@@ -289,14 +289,14 @@ export function ReasonsBoard({ studentLink = (id: number) => `/pastor/students/$
       {loading || !data ? <Spinner /> : !data.items.length ? <Empty>{missing ? "Every lateness and camp absence has a reason. 🙌" : "No lateness or camp absence yet."}</Empty> : (
         <div className="card divide-y divide-black/5 p-0">
           {data.items.map((i) => (
-            <div key={`${i.type}-${i.id}`} className="flex flex-wrap items-start gap-3 px-5 py-3">
+            <div key={`${i.type}-${i.id}`} className="flex flex-wrap items-start gap-x-3 gap-y-2 px-4 py-3 md:px-5">
               <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${STATUS[i.status].on}`} aria-hidden>{STATUS[i.status].icon}</span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[12rem] flex-1">
                 <p className="text-sm"><Link href={studentLink(i.student!.id)} className="font-semibold text-wine hover:underline">{i.student!.name}</Link>
                   <span className="text-muted"> · {i.student!.group} · {i.status === "late" ? "late" : "absent"}: {i.label}</span></p>
                 {i.reason ? <p className="mt-1 text-sm text-ink/80">“{i.reason}”</p> : <p className="mt-1 text-sm text-muted">No reason yet{i.requested_at ? ` · last asked ${new Date(i.requested_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</p>}
               </div>
-              {!i.reason && <div className="flex gap-2"><AskButton type={i.type} id={i.id} asked={i.requested_at} />
+              {!i.reason && <div className="ml-10 flex gap-2 md:ml-0"><AskButton type={i.type} id={i.id} asked={i.requested_at} />
                 <WhatsAppButton phone={i.student!.phone} text={`Hello ${i.student!.name.split(" ")[0]}, please give the reason for: ${i.label}, in your Ruach dashboard. `} /></div>}
             </div>))}
         </div>

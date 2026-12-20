@@ -36,3 +36,13 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.
   .table th { @apply border-b border-ink/10 px-3 py-2 font-semibold text-muted; }
   .table td { @apply border-b border-ink/5 px-3 py-2.5 align-top; }
 }
+
+/* Phone layout of the student and pastor areas (see components/mobile/AppShell.tsx):
+   the page title is shown in the purple top bar, so the big heading is hidden;
+   cards are tighter, like the app. */
+@media (max-width: 767px) {
+  .app-main h1.text-4xl:not(article h1, [data-keep]) { display: none; }
+  .app-main .card:not(.p-0) { padding: 1rem; }
+  .app-main .card { border-radius: 1rem; }
+  .app-main .table { font-size: 0.8125rem; }
+}

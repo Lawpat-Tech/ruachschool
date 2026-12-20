@@ -81,7 +81,7 @@ function RegisterDay({ group, date, setDate }: { group: number; date: string; se
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a student…" className="input w-64" aria-label="Find a student" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a student…" className="input w-full md:w-64" aria-label="Find a student" />
         <p className="text-sm text-muted"><strong className="text-ink">{attended}</strong> of {data.students.length} came{counts.late ? ` (${counts.late} late)` : ""}</p>
         {unmarked > 0 && <button onClick={() => save(data.students.filter((s) => !s.status).map((s) => ({ user_id: s.id, status: "absent" as Status })))} className="btn-ghost ml-auto">Mark the {unmarked} not marked as absent</button>}
       </div>
@@ -96,15 +96,15 @@ function RegisterDay({ group, date, setDate }: { group: number; date: string; se
               {s.status === "late" && (s.reason ? <p className="mt-1 text-xs text-ink/80">Reason: “{s.reason}”</p>
                 : <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">No reason yet{s.mark_id && <AskButton type="class" id={s.mark_id} asked={s.reason_requested_at} />}</p>)}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center gap-2 md:w-auto">
               <input type="time" value={s.arrived_at ?? ""} aria-label={`${s.name} arrived at`} title="Arrival time (optional): sets on time or late"
                 onChange={(e) => e.target.value && save([{ user_id: s.id, status: "present", arrived_at: e.target.value }])}
-                className="w-[7.5rem] rounded-lg border border-ink/15 px-2 py-1.5 text-sm" />
-              <div className="flex overflow-hidden rounded-xl border border-ink/10" role="radiogroup" aria-label={`Attendance for ${s.name}`}>
+                className="hidden w-[7.5rem] rounded-lg border border-ink/15 px-2 py-1.5 text-sm md:block" />
+              <div className="grid flex-1 grid-cols-4 gap-1.5 md:flex md:gap-0 md:overflow-hidden md:rounded-xl md:border md:border-ink/10" role="radiogroup" aria-label={`Attendance for ${s.name}`}>
                 {STATUSES.map((k) => {
                   const on = s.status === k;
                   return <button key={k} role="radio" aria-checked={on} disabled={saving.includes(s.id)} onClick={() => save([{ user_id: s.id, status: on ? null : k }])}
-                    className={`min-w-[4.5rem] px-2.5 py-2 text-xs font-semibold transition ${on ? (k === "late" ? "text-ink" : "text-white") : "bg-white text-muted hover:bg-sand"}`}
+                    className={`min-h-11 rounded-xl px-1 py-2 text-xs font-semibold transition md:min-h-0 md:min-w-[4.5rem] md:rounded-none md:px-2.5 ${on ? (k === "late" ? "text-ink" : "text-white") : "bg-purple-light/60 text-wine md:bg-white md:text-muted hover:bg-sand"}`}
                     style={on ? { background: ST[k].color } : undefined}>{ST[k].icon} {ST[k].label}</button>;
                 })}
               </div>
