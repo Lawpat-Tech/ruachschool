@@ -7,8 +7,8 @@ The site has two parts that run side by side:
 
 | Part | Folder | What it is | Example address |
 |---|---|---|---|
-| **API** | `backend/` | Laravel (PHP) — accounts, payments, messages, data | `https://api.ruachschool.org` |
-| **Website** | `frontend/` | Next.js (Node) — every page people see | `https://ruachschool.org` |
+| **API** | `backend/` | Laravel (PHP) — accounts, payments, messages, data | `https://api.ruachschool.com` |
+| **Website** | `frontend/` | Next.js (Node) — every page people see | `https://ruachschool.com` |
 
 ## Easiest: Hostinger (or any PHP hosting) — one domain, set up on first visit
 
@@ -48,7 +48,7 @@ hosting is **not enough**: the website needs Node.js running all the time, and t
 - MySQL 8 (or MariaDB 10.6+)
 - Node.js **20 LTS** or newer, and `pm2` (`npm i -g pm2`)
 - Nginx, and Certbot for free HTTPS
-- Two DNS records pointing at the server: `ruachschool.org` and `api.ruachschool.org` (use your real domain)
+- Two DNS records pointing at the server: `ruachschool.com` and `api.ruachschool.com` (use your real domain)
 
 ```bash
 sudo apt update && sudo apt install -y nginx mysql-server unzip git \
@@ -100,7 +100,7 @@ What to put in `.env`:
 
 ```bash
 cd /var/www/ruach-school/frontend
-echo "NEXT_PUBLIC_API_URL=https://api.ruachschool.org/api" > .env.local   # your API address + /api
+echo "NEXT_PUBLIC_API_URL=https://api.ruachschool.com/api" > .env.local   # your API address + /api
 npm ci
 npm run build
 pm2 start npm --name ruach-web -- start      # serves on port 3000
@@ -115,7 +115,7 @@ If you change `NEXT_PUBLIC_API_URL` later, run `npm run build` and `pm2 restart 
 
 ```nginx
 server {
-    server_name api.ruachschool.org;
+    server_name api.ruachschool.com;
     root /var/www/ruach-school/backend/public;
     index index.php;
     client_max_body_size 1100M;          # video uploads; match MAX_VIDEO_MB
@@ -127,7 +127,7 @@ server {
     }
 }
 server {
-    server_name ruachschool.org www.ruachschool.org;
+    server_name ruachschool.com www.ruachschool.com;
     location / {
         proxy_pass http://127.0.0.1:3000;
         proxy_set_header Host $host;
@@ -140,7 +140,7 @@ server {
 ```bash
 sudo ln -s /etc/nginx/sites-available/ruach /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d ruachschool.org -d www.ruachschool.org -d api.ruachschool.org
+sudo certbot --nginx -d ruachschool.com -d www.ruachschool.com -d api.ruachschool.com
 ```
 
 Raise PHP's upload limits to match, in `/etc/php/8.3/fpm/php.ini`: `upload_max_filesize = 1100M`, `post_max_size = 1100M`,
@@ -169,7 +169,7 @@ Open the website, sign in with the Super Admin email and password from `.env` (t
 **Admin → Settings**:
 
 1. **Paystack** public and secret keys (live keys). In Paystack → Settings → API Keys & Webhooks, set the webhook to
-   `https://api.ruachschool.org/api/paystack/webhook`.
+   `https://api.ruachschool.com/api/paystack/webhook`.
 2. **Bank** name, account name and number (for transfers).
 3. **SMS and WhatsApp** provider keys (Termii or Twilio; WhatsApp Cloud API or Twilio). Then switch the channels on under **Features**.
 4. Check the address, phones, class times, the 7:10 late cutoff and the Covenant time poll time.

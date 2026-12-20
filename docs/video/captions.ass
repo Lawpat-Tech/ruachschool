@@ -1,0 +1,213 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Helvetica Neue,40,&H00FFFFFF,&H00FFFFFF,&H80000000,&H80000000,0,0,0,0,100,100,0.5,0,4,14,0,2,360,360,58,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.17,0:00:03.70,Cap,,0,0,0,,Welcome! Today we unveil something special
+Dialogue: 0,0:00:03.87,0:00:06.30,Cap,,0,0,0,,ruachschool.com, the new
+Dialogue: 0,0:00:06.30,0:00:07.83,Cap,,0,0,0,,digital home of the Ruach
+Dialogue: 0,0:00:07.83,0:00:10.13,Cap,,0,0,0,,School of Supernatural Encounters
+Dialogue: 0,0:00:10.90,0:00:14.90,Cap,,0,0,0,,for six months every Saturday from 6:30 in the morning
+Dialogue: 0,0:00:15.03,0:00:18.60,Cap,,0,0,0,,men and women gather at Goshen Kilometre 14
+Dialogue: 0,0:00:18.80,0:00:20.40,Cap,,0,0,0,,Nwaniba Road Uyo
+Dialogue: 0,0:00:20.57,0:00:22.47,Cap,,0,0,0,,to encounter the Holy Spirit
+Dialogue: 0,0:00:22.50,0:00:25.50,Cap,,0,0,0,,under the ministry of Father Patrick-Grace Henry
+Dialogue: 0,0:00:26.17,0:00:29.90,Cap,,0,0,0,,now everything around that journey lives in one place
+Dialogue: 0,0:00:29.97,0:00:32.30,Cap,,0,0,0,,on your phone or your computer
+Dialogue: 0,0:00:32.30,0:00:34.37,Cap,,0,0,0,,registration classes
+Dialogue: 0,0:00:34.57,0:00:36.17,Cap,,0,0,0,,attendance camps
+Dialogue: 0,0:00:36.20,0:00:38.33,Cap,,0,0,0,,daily devotionals, groups
+Dialogue: 0,0:00:38.43,0:00:40.37,Cap,,0,0,0,,messages and more
+Dialogue: 0,0:00:40.60,0:00:42.90,Cap,,0,0,0,,you don't need to be a computer person
+Dialogue: 0,0:00:42.90,0:00:45.90,Cap,,0,0,0,,if you can use WhatsApp you can use this
+Dialogue: 0,0:00:45.90,0:00:48.97,Cap,,0,0,0,,let me show you one person at a time
+Dialogue: 0,0:00:49.97,0:00:54.40,Cap,,0,0,0,,it all starts here with the application form name
+Dialogue: 0,0:00:54.40,0:00:55.47,Cap,,0,0,0,,phone church
+Dialogue: 0,0:00:55.47,0:00:57.67,Cap,,0,0,0,,and what you are trusting God for
+Dialogue: 0,0:00:57.97,0:01:01.17,Cap,,0,0,0,,the registration token is 10,000 naira
+Dialogue: 0,0:01:01.37,0:01:03.43,Cap,,0,0,0,,you can pay online with your card
+Dialogue: 0,0:01:03.43,0:01:07.17,Cap,,0,0,0,,bank or USSD through Paystack or by bank transfer
+Dialogue: 0,0:01:07.20,0:01:09.60,Cap,,0,0,0,,then snap your receipt and upload it
+Dialogue: 0,0:01:10.57,0:01:13.60,Cap,,0,0,0,,see this you were invited by Daniel
+Dialogue: 0,0:01:13.60,0:01:16.50,Cap,,0,0,0,,every member has a personal referral link
+Dialogue: 0,0:01:16.60,0:01:18.20,Cap,,0,0,0,,when you register through it
+Dialogue: 0,0:01:18.20,0:01:20.87,Cap,,0,0,0,,the platform remembers who invited you
+Dialogue: 0,0:01:21.00,0:01:24.17,Cap,,0,0,0,,and if money is tight there is a third option
+Dialogue: 0,0:01:24.27,0:01:26.50,Cap,,0,0,0,,ask Daniel to help me pay
+Dialogue: 0,0:01:26.90,0:01:28.80,Cap,,0,0,0,,Daniel gets a notification
+Dialogue: 0,0:01:28.80,0:01:31.57,Cap,,0,0,0,,and can pay for you from their own dashboard
+Dialogue: 0,0:01:31.80,0:01:35.93,Cap,,0,0,0,,nobody is left behind once payment is confirmed
+Dialogue: 0,0:01:35.97,0:01:38.13,Cap,,0,0,0,,you get a matric number by email
+Dialogue: 0,0:01:38.20,0:01:40.80,Cap,,0,0,0,,are placed in a group and you are in
+Dialogue: 0,0:01:41.87,0:01:44.70,Cap,,0,0,0,,now meet Daniel a student
+Dialogue: 0,0:01:45.07,0:01:49.77,Cap,,0,0,0,,this is his dashboard his own home inside Ruach School
+Dialogue: 0,0:01:49.90,0:01:54.20,Cap,,0,0,0,,at the top his photo matric number intake
+Dialogue: 0,0:01:54.20,0:01:57.53,Cap,,0,0,0,,camp and level today's devotional
+Dialogue: 0,0:01:57.63,0:02:00.20,Cap,,0,0,0,,one tap and he is reading it
+Dialogue: 0,0:02:00.60,0:02:04.17,Cap,,0,0,0,,after reading Daniel writes his daily insight
+Dialogue: 0,0:02:04.43,0:02:07.30,Cap,,0,0,0,,what he understood in his own words
+Dialogue: 0,0:02:07.60,0:02:11.27,Cap,,0,0,0,,30 words or more then submit done
+Dialogue: 0,0:02:11.37,0:02:14.27,Cap,,0,0,0,,a tick appears and his streak goes up
+Dialogue: 0,0:02:14.27,0:02:15.97,Cap,,0,0,0,,every insight is kept
+Dialogue: 0,0:02:16.07,0:02:18.90,Cap,,0,0,0,,so he can look back on how God has been speaking
+Dialogue: 0,0:02:19.23,0:02:20.50,Cap,,0,0,0,,Covenant Time
+Dialogue: 0,0:02:20.50,0:02:24.00,Cap,,0,0,0,,Each morning the platform asks one simple question
+Dialogue: 0,0:02:24.20,0:02:26.37,Cap,,0,0,0,,did you keep your Covenant Time yesterday
+Dialogue: 0,0:02:26.67,0:02:28.73,Cap,,0,0,0,,1 tap yes or no
+Dialogue: 0,0:02:29.03,0:02:31.30,Cap,,0,0,0,,attendance every Saturday
+Dialogue: 0,0:02:31.30,0:02:33.50,Cap,,0,0,0,,his group Pastor marks the register
+Dialogue: 0,0:02:33.70,0:02:36.43,Cap,,0,0,0,,Daniel sees every Saturday present
+Dialogue: 0,0:02:36.43,0:02:39.10,Cap,,0,0,0,,late or absent if he was late
+Dialogue: 0,0:02:39.17,0:02:41.33,Cap,,0,0,0,,the platform asks him to explain
+Dialogue: 0,0:02:41.97,0:02:43.87,Cap,,0,0,0,,he writes his reason right here
+Dialogue: 0,0:02:43.87,0:02:45.73,Cap,,0,0,0,,and his pastor can read it
+Dialogue: 0,0:02:45.90,0:02:49.70,Cap,,0,0,0,,camps for Alpha Camp Thursday to Saturday
+Dialogue: 0,0:02:49.70,0:02:52.60,Cap,,0,0,0,,and Kratos Camp Friday and Saturday
+Dialogue: 0,0:02:52.77,0:02:55.13,Cap,,0,0,0,,Attendance is taken morning and evening
+Dialogue: 0,0:02:55.30,0:02:57.90,Cap,,0,0,0,,before each camp Daniel is asked
+Dialogue: 0,0:02:57.97,0:03:00.43,Cap,,0,0,0,,are you coming if he can't come
+Dialogue: 0,0:03:00.43,0:03:02.47,Cap,,0,0,0,,he must give a genuine reason
+Dialogue: 0,0:03:03.17,0:03:07.27,Cap,,0,0,0,,my engagement this is the heart of it attendance
+Dialogue: 0,0:03:07.30,0:03:09.77,Cap,,0,0,0,,covenant time daily insight
+Dialogue: 0,0:03:09.90,0:03:13.20,Cap,,0,0,0,,camps and quizzes all add up to one score
+Dialogue: 0,0:03:13.50,0:03:17.00,Cap,,0,0,0,,he sees his rank in his group and in the whole intake
+Dialogue: 0,0:03:17.17,0:03:20.30,Cap,,0,0,0,,and a line showing the mark needed for the certificate
+Dialogue: 0,0:03:20.47,0:03:22.80,Cap,,0,0,0,,no guessing no surprises
+Dialogue: 0,0:03:23.40,0:03:24.53,Cap,,0,0,0,,my group
+Dialogue: 0,0:03:24.77,0:03:28.57,Cap,,0,0,0,,his group pastor and assistants with a WhatsApp button
+Dialogue: 0,0:03:28.77,0:03:30.80,Cap,,0,0,0,,the introduction is already typed
+Dialogue: 0,0:03:30.97,0:03:34.80,Cap,,0,0,0,,he just adds his message accountability group
+Dialogue: 0,0:03:35.07,0:03:37.97,Cap,,0,0,0,,5 or 6 people who pray and grow together
+Dialogue: 0,0:03:38.00,0:03:40.77,Cap,,0,0,0,,with a leader who changes every 4 weeks
+Dialogue: 0,0:03:41.27,0:03:43.73,Cap,,0,0,0,,he can open each person's profile
+Dialogue: 0,0:03:43.83,0:03:46.70,Cap,,0,0,0,,call them or message them on WhatsApp
+Dialogue: 0,0:03:46.90,0:03:49.80,Cap,,0,0,0,,again with a friendly introduction already typed
+Dialogue: 0,0:03:50.20,0:03:51.93,Cap,,0,0,0,,and there is more in the menu
+Dialogue: 0,0:03:52.07,0:03:53.60,Cap,,0,0,0,,classes and recordings
+Dialogue: 0,0:03:53.83,0:03:57.47,Cap,,0,0,0,,audio messages that unlock as he grows quizzes
+Dialogue: 0,0:03:57.60,0:04:00.57,Cap,,0,0,0,,testimonies giving for the monthly seed
+Dialogue: 0,0:04:00.67,0:04:02.87,Cap,,0,0,0,,and the community for instant messages
+Dialogue: 0,0:04:02.87,0:04:04.00,Cap,,0,0,0,,with his intake
+Dialogue: 0,0:04:05.03,0:04:07.87,Cap,,0,0,0,,Ruach grows by people telling people
+Dialogue: 0,0:04:08.07,0:04:10.33,Cap,,0,0,0,,here is Daniel's referral link
+Dialogue: 0,0:04:10.37,0:04:13.27,Cap,,0,0,0,,copy it or share it straight to WhatsApp
+Dialogue: 0,0:04:13.40,0:04:16.37,Cap,,0,0,0,,every person who registers through it is counted
+Dialogue: 0,0:04:16.47,0:04:20.13,Cap,,0,0,0,,how many he invited how many completed registration
+Dialogue: 0,0:04:20.17,0:04:21.97,Cap,,0,0,0,,and how many he paid for
+Dialogue: 0,0:04:22.40,0:04:24.80,Cap,,0,0,0,,remember Blessing who asked for help
+Dialogue: 0,0:04:25.10,0:04:28.43,Cap,,0,0,0,,here she is Daniel taps pay for them
+Dialogue: 0,0:04:28.43,0:04:30.50,Cap,,0,0,0,,pays online or by transfer
+Dialogue: 0,0:04:30.60,0:04:32.07,Cap,,0,0,0,,and Blessing is in
+Dialogue: 0,0:04:32.27,0:04:35.10,Cap,,0,0,0,,the record shows that he sowed into her journey
+Dialogue: 0,0:04:35.30,0:04:38.57,Cap,,0,0,0,,and here is the Top Referrers board with gold
+Dialogue: 0,0:04:38.57,0:04:39.93,Cap,,0,0,0,,silver and bronze
+Dialogue: 0,0:04:40.23,0:04:43.40,Cap,,0,0,0,,the highest referrers are celebrated and recognized
+Dialogue: 0,0:04:44.77,0:04:48.27,Cap,,0,0,0,,not everyone has a smartphone and that's okay
+Dialogue: 0,0:04:48.27,0:04:50.13,Cap,,0,0,0,,Ruach is for everybody
+Dialogue: 0,0:04:50.77,0:04:54.37,Cap,,0,0,0,,a group pastor can add a student by hand and tick
+Dialogue: 0,0:04:54.37,0:04:57.27,Cap,,0,0,0,,no smartphone I manage this portal
+Dialogue: 0,0:04:57.63,0:05:00.57,Cap,,0,0,0,,that student writes their daily insight on paper
+Dialogue: 0,0:05:00.63,0:05:02.40,Cap,,0,0,0,,and hands it to their pastor
+Dialogue: 0,0:05:02.70,0:05:04.60,Cap,,0,0,0,,the pastor snaps a photo
+Dialogue: 0,0:05:04.63,0:05:08.23,Cap,,0,0,0,,uploads it and it counts covenant time
+Dialogue: 0,0:05:08.23,0:05:10.97,Cap,,0,0,0,,the pastor ticks it a paper quiz
+Dialogue: 0,0:05:11.10,0:05:12.87,Cap,,0,0,0,,the pastor types the score
+Dialogue: 0,0:05:13.07,0:05:15.07,Cap,,0,0,0,,everyone's effort is counted
+Dialogue: 0,0:05:15.07,0:05:16.77,Cap,,0,0,0,,everyone can qualify
+Dialogue: 0,0:05:17.77,0:05:20.90,Cap,,0,0,0,,now let's step into the shoes of a group pastor
+Dialogue: 0,0:05:21.03,0:05:24.50,Cap,,0,0,0,,Pastor James shepherds Group 1 with his assistants
+Dialogue: 0,0:05:24.87,0:05:28.00,Cap,,0,0,0,,my students everyone in his group
+Dialogue: 0,0:05:28.03,0:05:30.47,Cap,,0,0,0,,with how many Saturdays they've attended
+Dialogue: 0,0:05:30.50,0:05:32.60,Cap,,0,0,0,,and how many insights they've written
+Dialogue: 0,0:05:32.97,0:05:34.30,Cap,,0,0,0,,absence alerts
+Dialogue: 0,0:05:34.77,0:05:37.40,Cap,,0,0,0,,when a student misses four Saturdays in a row
+Dialogue: 0,0:05:37.43,0:05:39.60,Cap,,0,0,0,,the pastor gets an alert at once
+Dialogue: 0,0:05:39.60,0:05:42.37,Cap,,0,0,0,,with call and WhatsApp buttons to reach out
+Dialogue: 0,0:05:42.47,0:05:44.47,Cap,,0,0,0,,no sheep is quietly lost
+Dialogue: 0,0:05:44.67,0:05:47.03,Cap,,0,0,0,,the register on Saturday morning
+Dialogue: 0,0:05:47.03,0:05:49.00,Cap,,0,0,0,,he taps present late
+Dialogue: 0,0:05:49.00,0:05:51.40,Cap,,0,0,0,,absent or excused for each person
+Dialogue: 0,0:05:51.57,0:05:53.37,Cap,,0,0,0,,enter an arrival time
+Dialogue: 0,0:05:53.37,0:05:56.87,Cap,,0,0,0,,and the platform decides on time or late by itself
+Dialogue: 0,0:05:57.30,0:06:00.10,Cap,,0,0,0,,one button marks everyone left as absent
+Dialogue: 0,0:06:00.37,0:06:02.97,Cap,,0,0,0,,camp attendance Thursday morning
+Dialogue: 0,0:06:02.97,0:06:05.50,Cap,,0,0,0,,Thursday evening Friday morning
+Dialogue: 0,0:06:05.50,0:06:07.30,Cap,,0,0,0,,one tap per person
+Dialogue: 0,0:06:07.50,0:06:09.87,Cap,,0,0,0,,he can also see who said they are coming
+Dialogue: 0,0:06:09.87,0:06:13.10,Cap,,0,0,0,,who is not and why and who hasn't replied
+Dialogue: 0,0:06:13.63,0:06:14.53,Cap,,0,0,0,,reasons
+Dialogue: 0,0:06:14.83,0:06:18.37,Cap,,0,0,0,,every lateness and every camp absence needs a reason
+Dialogue: 0,0:06:18.63,0:06:20.57,Cap,,0,0,0,,if a student hasn't given one
+Dialogue: 0,0:06:20.57,0:06:23.07,Cap,,0,0,0,,Pastor James taps ask for reason
+Dialogue: 0,0:06:23.07,0:06:26.20,Cap,,0,0,0,,and the student gets a notification for camp
+Dialogue: 0,0:06:26.20,0:06:29.97,Cap,,0,0,0,,the platform even reminds them by itself every two days
+Dialogue: 0,0:06:30.40,0:06:31.73,Cap,,0,0,0,,Student profile
+Dialogue: 0,0:06:32.13,0:06:36.13,Cap,,0,0,0,,one tap opens everything about a student attendance
+Dialogue: 0,0:06:36.20,0:06:39.93,Cap,,0,0,0,,engagement accountability group insights
+Dialogue: 0,0:06:40.10,0:06:42.17,Cap,,0,0,0,,Covenant Time and quizzes
+Dialogue: 0,0:06:42.50,0:06:46.13,Cap,,0,0,0,,from here he can change the accountability leader
+Dialogue: 0,0:06:46.20,0:06:48.20,Cap,,0,0,0,,call or WhatsApp the student
+Dialogue: 0,0:06:48.30,0:06:50.37,Cap,,0,0,0,,and if someone has stopped coming
+Dialogue: 0,0:06:50.40,0:06:51.60,Cap,,0,0,0,,withdraw them
+Dialogue: 0,0:06:51.77,0:06:55.70,Cap,,0,0,0,,their records are kept and he can restore them anytime
+Dialogue: 0,0:06:55.87,0:07:00.00,Cap,,0,0,0,,engagement and ranking his whole group ranked
+Dialogue: 0,0:07:00.27,0:07:03.73,Cap,,0,0,0,,who is thriving and who needs a visit this week
+Dialogue: 0,0:07:03.97,0:07:07.80,Cap,,0,0,0,,and of course Pastor James has his own referral link
+Dialogue: 0,0:07:07.83,0:07:10.73,Cap,,0,0,0,,and sees which students in his group were referred
+Dialogue: 0,0:07:10.77,0:07:11.77,Cap,,0,0,0,,and by whom
+Dialogue: 0,0:07:12.90,0:07:14.17,Cap,,0,0,0,,behind the scenes
+Dialogue: 0,0:07:14.27,0:07:17.40,Cap,,0,0,0,,the school office runs everything from the back office
+Dialogue: 0,0:07:17.67,0:07:19.50,Cap,,0,0,0,,registrations and payments
+Dialogue: 0,0:07:19.87,0:07:22.83,Cap,,0,0,0,,see every application Paystack payments
+Dialogue: 0,0:07:22.83,0:07:25.90,Cap,,0,0,0,,confirm themselves for bank transfers
+Dialogue: 0,0:07:25.97,0:07:28.67,Cap,,0,0,0,,open the receipt and tap confirm
+Dialogue: 0,0:07:28.80,0:07:32.57,Cap,,0,0,0,,you can even see who referred each person and who paid
+Dialogue: 0,0:07:33.30,0:07:36.37,Cap,,0,0,0,,students and ministers add students
+Dialogue: 0,0:07:36.50,0:07:37.87,Cap,,0,0,0,,place them in groups
+Dialogue: 0,0:07:37.90,0:07:41.70,Cap,,0,0,0,,and raise faithful students up as Ruach ministers
+Dialogue: 0,0:07:42.17,0:07:44.90,Cap,,0,0,0,,content post the daily devotional
+Dialogue: 0,0:07:44.90,0:07:47.73,Cap,,0,0,0,,upload class recordings and audio messages
+Dialogue: 0,0:07:47.80,0:07:51.30,Cap,,0,0,0,,and set quizzes students see them right away
+Dialogue: 0,0:07:51.47,0:07:54.63,Cap,,0,0,0,,messages send a message to everyone
+Dialogue: 0,0:07:54.63,0:07:59.47,Cap,,0,0,0,,to one group or by SMS and WhatsApp analytics
+Dialogue: 0,0:07:59.90,0:08:02.10,Cap,,0,0,0,,attendance punctuality
+Dialogue: 0,0:08:02.20,0:08:05.67,Cap,,0,0,0,,covenant time and giving in clear charts
+Dialogue: 0,0:08:06.07,0:08:08.57,Cap,,0,0,0,,engagement and certification
+Dialogue: 0,0:08:08.83,0:08:13.07,Cap,,0,0,0,,every student ranked choose the intake and with one tap
+Dialogue: 0,0:08:13.07,0:08:16.33,Cap,,0,0,0,,download the list of who qualifies for the certificate
+Dialogue: 0,0:08:17.00,0:08:21.80,Cap,,0,0,0,,referrals every referrer ranked ready for recognition
+Dialogue: 0,0:08:22.30,0:08:23.17,Cap,,0,0,0,,settings
+Dialogue: 0,0:08:23.63,0:08:26.90,Cap,,0,0,0,,the office decides how much each activity counts
+Dialogue: 0,0:08:27.00,0:08:29.10,Cap,,0,0,0,,the pass mark for the certificate
+Dialogue: 0,0:08:29.30,0:08:32.00,Cap,,0,0,0,,how many words a daily insight needs
+Dialogue: 0,0:08:32.03,0:08:34.40,Cap,,0,0,0,,and when absence alerts go out
+Dialogue: 0,0:08:35.30,0:08:38.33,Cap,,0,0,0,,the vice chancellor sees the whole school at a glance
+Dialogue: 0,0:08:38.50,0:08:40.50,Cap,,0,0,0,,every group every figure
+Dialogue: 0,0:08:40.50,0:08:42.17,Cap,,0,0,0,,every student's progress
+Dialogue: 0,0:08:42.40,0:08:45.60,Cap,,0,0,0,,wise decisions based on real information
+Dialogue: 0,0:08:45.97,0:08:48.30,Cap,,0,0,0,,and the super admin holds the keys
+Dialogue: 0,0:08:48.60,0:08:49.30,Cap,,0,0,0,,Add Ruach
+Dialogue: 0,0:08:49.30,0:08:53.57,Cap,,0,0,0,,pastors and ministers directly decide who can do what
+Dialogue: 0,0:08:53.67,0:08:55.57,Cap,,0,0,0,,switch features on or off
+Dialogue: 0,0:08:55.57,0:08:58.07,Cap,,0,0,0,,even update the platform with one click
+Dialogue: 0,0:08:58.30,0:08:59.80,Cap,,0,0,0,,everything is protected
+Dialogue: 0,0:09:00.17,0:09:02.73,Cap,,0,0,0,,each person sees only what they need
+Dialogue: 0,0:09:02.90,0:09:04.87,Cap,,0,0,0,,students see their own records
+Dialogue: 0,0:09:04.97,0:09:07.20,Cap,,0,0,0,,and pastors see their own groups
+Dialogue: 0,0:09:08.27,0:09:11.10,Cap,,0,0,0,,one platform every student known
+Dialogue: 0,0:09:11.10,0:09:14.97,Cap,,0,0,0,,every pastor equipped every step of the journey counted
+Dialogue: 0,0:09:15.23,0:09:18.50,Cap,,0,0,0,,this is the Ruach School of supernatural encounters
+Dialogue: 0,0:09:18.63,0:09:21.77,Cap,,0,0,0,,encounter the spirit be transformed
+Dialogue: 0,0:09:21.80,0:09:26.40,Cap,,0,0,0,,walk in dominion. Visit us today at
+Dialogue: 0,0:09:26.47,0:09:32.27,Cap,,0,0,0,,www.ruachschool.com, or come and see us at Goshen
+Dialogue: 0,0:09:32.27,0:09:35.60,Cap,,0,0,0,,Kilometre 14 Nwaniba Road Uyo
+Dialogue: 0,0:09:35.90,0:09:40.50,Cap,,0,0,0,,Call 0703 235 7745
+Dialogue: 0,0:09:40.50,0:09:45.60,Cap,,0,0,0,,or 0818 043 3225
+Dialogue: 0,0:09:45.60,0:09:48.10,Cap,,0,0,0,,God bless you!

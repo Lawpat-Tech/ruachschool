@@ -13,7 +13,7 @@ Each scene lists what is **on screen** and what **Mgbeke says**. Lines in *[brac
 **On screen:** the home page (worship photo, "Encounter the Spirit. Be transformed. Walk in dominion."), then a slow scroll past the pillars and the Apply button.
 
 **Mgbeke:**
-Welcome! *[warm smile in the voice]* Today we unveil something special: the new digital home of the **Ruach School of Supernatural Encounters**.
+Welcome! *[warm smile in the voice]* Today we unveil something special. **ruachschool.com**: the new digital home of the **Ruach School of Supernatural Encounters**. *[the address banner slides in]*
 
 For six months, every Saturday from six-thirty in the morning, men and women gather at Goshen, Kilometre 14, Nwaniba Road, Uyo, to encounter the Holy Spirit under the ministry of Father Patrick-Grace Henry.
 
@@ -23,42 +23,42 @@ You don't need to be a computer person. If you can use WhatsApp, you can use thi
 
 ## Scene 2: Joining Ruach (0:50 – 2:00)
 
-**On screen:** the Apply page. A referral banner "You were invited by Chinedu Okafor". The form fills in. The three payment choices: Pay online, Bank transfer, "Ask Chinedu to help me pay".
+**On screen:** the Apply page. A referral banner "You were invited by Daniel Okafor". The form fills in. The three payment choices: Pay online, Bank transfer, "Ask Daniel to help me pay".
 
 **Mgbeke:**
 It all starts here, with the application form. Name, phone, church, and what you are trusting God for.
 
 The registration token is ten thousand naira. You can pay online with your card, bank or USSD through Paystack, or by bank transfer, then snap your receipt and upload it.
 
-See this? *[pause]* "You were invited by Chinedu." Every member has a personal **referral link**. When you register through it, the platform remembers who invited you.
+See this? *[pause]* "You were invited by Daniel." Every member has a personal **referral link**. When you register through it, the platform remembers who invited you.
 
-And if money is tight, there is a third option: "Ask Chinedu to help me pay." Chinedu gets a notification and can pay for you from their own dashboard. Nobody is left behind.
+And if money is tight, there is a third option: "Ask Daniel to help me pay." Daniel gets a notification and can pay for you from their own dashboard. Nobody is left behind.
 
 Once payment is confirmed, you get a matric number by email, are placed in a group, and you are in!
 
 ## Scene 3: The student dashboard (2:00 – 5:30)
 
-**On screen:** sign in as a student (Chinedu Okafor). The dashboard: profile header, "Your group #1", today's devotional, Daily insight card, Camp card, Engagement card, Covenant time poll, Attendance, Group card, Accountability group.
+**On screen:** sign in as a student (Daniel Okafor). The dashboard: profile header, "Your group #1", today's devotional, Daily insight card, Camp card, Engagement card, Covenant time poll, Attendance, Group card, Accountability group.
 
 **Mgbeke:**
-Now meet Chinedu, a student. This is his dashboard: his own home inside Ruach School.
+Now meet Daniel, a student. This is his dashboard: his own home inside Ruach School.
 
 At the top, his photo, matric number, intake, camp and level.
 
 **Today's devotional.** One tap, and he is reading it. *[devotional page opens]*
 
-After reading, Chinedu writes his **Daily Insight**: what he understood, in his own words. *[typing in the box; the word counter turns green]* Thirty words or more, then Submit. Done! A tick appears, and his streak goes up. Every insight is kept, so he can look back on how God has been speaking.
+After reading, Daniel writes his **Daily Insight**: what he understood, in his own words. *[typing in the box; the word counter turns green]* Thirty words or more, then Submit. Done! A tick appears, and his streak goes up. Every insight is kept, so he can look back on how God has been speaking.
 
 **Covenant time.** Each morning the platform asks one simple question: "Did you keep your Covenant time yesterday?" One tap: yes or no.
 
-**Attendance.** Every Saturday his group pastor marks the register. Chinedu sees every Saturday: present, late or absent. *[the attendance page]*
+**Attendance.** Every Saturday his group pastor marks the register. Daniel sees every Saturday: present, late or absent. *[the attendance page]*
 If he was late, the platform asks him to explain. *[the "Reasons needed" card]* He writes his reason right here, and his pastor can read it.
 
-**Camps.** For Alpha Camp, Thursday to Saturday, and Kratos Camp, Friday and Saturday, attendance is taken morning and evening. Before each camp, Chinedu is asked: "Are you coming?" If he can't come, he must give a genuine reason.
+**Camps.** For Alpha Camp, Thursday to Saturday, and Kratos Camp, Friday and Saturday, attendance is taken morning and evening. Before each camp, Daniel is asked: "Are you coming?" If he can't come, he must give a genuine reason.
 
 **My engagement.** *[the Engagement card]* This is the heart of it. Attendance, Covenant time, daily insight, camps and quizzes all add up to one score. He sees his rank in his group and in the whole intake, and a line showing the mark needed for the **certificate**. No guessing, no surprises.
 
-**My group.** His group pastor and assistants, with a WhatsApp button. *[tap: WhatsApp opens with "Hello Pastor Emeka Obi, I am Chinedu Okafor (RS/26/00004), a student in Group 1 of Ruach School…"]* The introduction is already typed. He just adds his message.
+**My group.** His group pastor and assistants, with a WhatsApp button. *[tap: WhatsApp opens with "Hello Pastor James Obi, I am Daniel Okafor (RS/26/00004), a student in Group 1 of Ruach School…"]* The introduction is already typed. He just adds his message.
 
 **Accountability group.** Five or six people who pray and grow together, with a leader who changes every four weeks. He can open each person's profile, call them, or message them on WhatsApp, again with a friendly introduction already typed.
 
@@ -69,11 +69,11 @@ And there is more in the menu: **classes and recordings**, **audio messages** th
 **On screen:** "Invite & sponsor" page: the link with Copy and Share on WhatsApp, the four counters, "People you referred" with "Pay for them (₦10,000)", the Top referrers board with medals.
 
 **Mgbeke:**
-Ruach grows by people telling people. Here is Chinedu's **referral link**. Copy it, or share it straight to WhatsApp.
+Ruach grows by people telling people. Here is Daniel's **referral link**. Copy it, or share it straight to WhatsApp.
 
 Every person who registers through it is counted: how many he invited, how many completed registration, and how many he paid for.
 
-Remember Blessing, who asked for help? Here she is. Chinedu taps **"Pay for them"**, pays online or by transfer, and Blessing is in. The record shows that he sowed into her journey.
+Remember Blessing, who asked for help? Here she is. Daniel taps **"Pay for them"**, pays online or by transfer, and Blessing is in. The record shows that he sowed into her journey.
 
 And here is the **Top Referrers** board, with gold, silver and bronze. The highest referrers are celebrated and recognised.
 
@@ -92,10 +92,10 @@ Everyone's effort is counted. Everyone can qualify.
 
 ## Scene 6: Group pastors and assistants (7:30 – 10:30)
 
-**On screen:** sign in as Pastor Emeka Obi. "My students" list. The red alert box "missed 4 or more meetings in a row". The attendance register on Saturday morning. Camp attendance with Thursday-to-Saturday morning and evening tabs. Lateness & absence reasons with "Ask for reason". Engagement & ranking. Student profile tools. Referrals.
+**On screen:** sign in as Pastor James Obi. "My students" list. The red alert box "missed 4 or more meetings in a row". The attendance register on Saturday morning. Camp attendance with Thursday-to-Saturday morning and evening tabs. Lateness & absence reasons with "Ask for reason". Engagement & ranking. Student profile tools. Referrals.
 
 **Mgbeke:**
-Now let's step into the shoes of a **group pastor**. Pastor Emeka shepherds Group 1, with his assistants.
+Now let's step into the shoes of a **group pastor**. Pastor James shepherds Group 1, with his assistants.
 
 **My students.** Everyone in his group, with how many Saturdays they've attended and how many insights they've written.
 
@@ -105,7 +105,7 @@ Now let's step into the shoes of a **group pastor**. Pastor Emeka shepherds Grou
 
 **Camp attendance.** Thursday morning, Thursday evening, Friday morning… one tap per person. He can also see who said they are coming, who is not and why, and who hasn't replied.
 
-**Reasons.** Every lateness and every camp absence needs a reason. If a student hasn't given one, Pastor Emeka taps **"Ask for reason"** and the student gets a notification. For camp, the platform even reminds them by itself every two days.
+**Reasons.** Every lateness and every camp absence needs a reason. If a student hasn't given one, Pastor James taps **"Ask for reason"** and the student gets a notification. For camp, the platform even reminds them by itself every two days.
 
 **Student profile.** One tap opens everything about a student: attendance, engagement, accountability group, insights, Covenant time and quizzes. From here he can:
 - **change the accountability leader,**
@@ -114,11 +114,11 @@ Now let's step into the shoes of a **group pastor**. Pastor Emeka shepherds Grou
 
 **Engagement and ranking.** His whole group, ranked. Who is thriving, and who needs a visit this week.
 
-And of course, Pastor Emeka has his own **referral link**, and sees which students in his group were referred and by whom.
+And of course, Pastor James has his own **referral link**, and sees which students in his group were referred and by whom.
 
 ## Scene 7: The office: Admin (10:30 – 12:30)
 
-**On screen:** sign in as an admin. Back office overview. Registrations & payments (confirm a transfer, see "Referred by Chinedu · paid by Chinedu"). Students & ministers (add a student, make a minister). Groups. Messages to students. Quizzes. Devotionals. Classes & recordings. Analytics charts. Engagement & certification with "Download certification list". Referrals ranking. Settings.
+**On screen:** sign in as an admin. Back office overview. Registrations & payments (confirm a transfer, see "Referred by Daniel · paid by Daniel"). Students & ministers (add a student, make a minister). Groups. Messages to students. Quizzes. Devotionals. Classes & recordings. Analytics charts. Engagement & certification with "Download certification list". Referrals ranking. Settings.
 
 **Mgbeke:**
 Behind the scenes, the **school office** runs everything from the back office.
@@ -159,7 +159,7 @@ One platform. Every student known. Every pastor equipped. Every step of the jour
 
 This is the **Ruach School of Supernatural Encounters**: Encounter the Spirit. Be transformed. Walk in dominion.
 
-Register today. Goshen, Kilometre 14, Nwaniba Road, Uyo.
+Visit us today at **www.ruachschool.com**. *[end card: logo, www.ruachschool.com, address, phones]* Or come and see us at Goshen, Kilometre 14, Nwaniba Road, Uyo.
 Call 0703 235 7745 or 0818 043 3225.
 
 God bless you!
